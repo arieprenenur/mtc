@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI PDF Scanner & Bulk Import - Maintenance Packaging PT. KBI</title>
+
+  <!-- Google Fonts & Tailwind CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons, PDF.js (Render PDF ke Gambar di Browser), & SheetJS -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loader" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 shadow-2xl border border-slate-200 flex flex-col items-center gap-3 max-w-sm w-full text-center">
+      <div class="w-11 h-11 border-4 border-[#FF2A00] border-t-transparent rounded-full animate-spin"></div>
+      <p id="loader-title" class="text-sm font-extrabold text-slate-900">Memproses Dokumen...</p>
+      <p id="loader-text" class="text-xs text-slate-500">AI sedang membaca tulisan tangan & centang pada form...</p>
+    </div>
+  </div>
+
+  <!-- Top Navbar -->
+  <header class="bg-white border-b border-slate-200 px-4 sm:px-8 py-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 p-1.5 flex items-center justify-center shadow-xs">
+          <svg viewBox="0 0 120 100" class="w-full h-full">
+            <polygon points="8,27 34,17 34,83 8,73 18,50" fill="#FF2A00"/>
+            <polygon points="38,15 57,8 57,92 38,85" fill="#FF2A00"/>
+            <polygon points="63,8 82,15 82,85 63,92" fill="#FF2A00"/>
+            <polygon points="86,17 112,27 102,50 112,73 86,83" fill="#FF2A00"/>
+          </svg>
+        </div>
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#FF2A00]">P.T. Kyoraku Blowmolding Indonesia</span>
+          <h1 class="text-lg font-extrabold text-slate-900 leading-tight">AI Scan PDF / Foto Form & Koreksi Data</h1>
+        </div>
+      </div>
+
+      <a href="./index.html"
+        class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-800 text-white text-xs font-extrabold flex items-center gap-2 transition-all">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Kembali ke Aplikasi Utama</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 space-y-6">
+
+    <!-- Panel Konfigurasi & Upload PDF / Foto / Excel -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- Kolom 1: Kunci Akses & API Key AI -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs space-y-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center font-extrabold text-sm">1</div>
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">Kredensial Scan & Import</h2>
+            <p class="text-xs text-slate-500">Tersimpan otomatis di browser Anda</p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Password Admin *</label>
+            <input type="password" id="admin-pass-input" placeholder="Masukkan password Admin"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-[11px] font-bold uppercase text-slate-600">Gemini API Key (Untuk Baca PDF/Foto) *</label>
+              <a href="https://aistudio.google.com/apikey" target="_blank" class="text-[10px] font-bold text-blue-600 underline">Ambil Gratis</a>
+            </div>
+            <input type="password" id="gemini-key-input" onchange="saveGeminiKeyLocal(this.value)" placeholder="AIzaSy..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-mono outline-none focus:ring-2 focus:ring-blue-600" />
+            <p class="text-[10px] text-slate-400 mt-1">Digunakan untuk membaca tulisan tangan & centang dari file PDF/foto form kertas.</p>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100">
+          <button type="button" onclick="downloadExcelTemplate()"
+            class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-emerald-600"></i>
+            <span>Alternatif: Download Template Excel</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kolom 2 & 3: Dropzone Upload PDF / Foto / Excel -->
+      <div class="lg:col-span-2 bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between space-y-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-rose-50 text-[#FF2A00] flex items-center justify-center font-extrabold text-sm">2</div>
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">Upload File PDF Form / Foto / Excel</h2>
+            <p class="text-xs text-slate-500">Bisa langsung upload PDF multi-halaman (seperti <i>Repair Rak November 2026.pdf</i>)</p>
+          </div>
+        </div>
+
+        <label for="doc-file-input"
+          class="border-2 border-dashed border-slate-300 hover:border-[#FF2A00] hover:bg-rose-50/30 rounded-2xl p-7 text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-2">
+          <div class="w-12 h-12 rounded-2xl bg-rose-50 text-[#FF2A00] flex items-center justify-center">
+            <i data-lucide="file-scan" class="w-6 h-6"></i>
+          </div>
+          <p class="text-sm font-extrabold text-slate-800" id="file-drop-label">Klik untuk memilih File PDF / Foto Form / Excel</p>
+          <p class="text-xs text-slate-400">Mendukung <b>.pdf</b> (banyak halaman), <b>.jpg / .png</b>, maupun <b>.xlsx / .csv</b></p>
+          <input type="file" id="doc-file-input" accept=".pdf,.jpg,.jpeg,.png,.webp,.xlsx,.xls,.csv" class="hidden" onchange="handleDocumentUpload(event)" />
+        </label>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div id="summary-badge" class="text-xs font-bold text-slate-500">Belum ada dokumen dipindai.</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="addEmptyManualRow()"
+              class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah Baris
+            </button>
+            <button type="button" id="btn-clear-preview" onclick="clearParsedData()"
+              class="hidden px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer">
+              Reset
+            </button>
+            <button type="button" id="btn-submit-import" onclick="submitBulkImport()" disabled
+              class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 disabled:bg-slate-300 text-white text-xs font-extrabold shadow-md flex items-center gap-2 transition-all cursor-pointer disabled:cursor-not-allowed">
+              <i data-lucide="database-backup" class="w-4 h-4"></i>
+              <span>Simpan Semua ke Google Sheets</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Tabel Hasil Ekstraksi AI yang Bisa Diedit Langsung -->
+    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-xs space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Hasil Pembacaan AI (Klik Kolom untuk Koreksi Sebelum Simpan)</h3>
+          <p class="text-xs text-slate-500">Jika AI salah membaca tulisan tangan, pilih ulang <b>Type Packaging</b> dari daftar Master atau klik kotak centang item perbaikan.</p>
+        </div>
+        <span id="master-sync-status" class="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600">Memuat daftar Master...</span>
+      </div>
+
+      <!-- Datalist Master Packaging dari Google Sheets -->
+      <datalist id="master-pkg-datalist"></datalist>
+
+      <div class="overflow-x-auto max-h-[560px] border border-slate-200 rounded-2xl">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead class="bg-slate-900 text-white font-extrabold uppercase sticky top-0 z-10 text-[10px]">
+            <tr id="preview-thead-row">
+              <th class="py-3 px-2.5 text-center w-9">No</th>
+              <th class="py-3 px-2.5 min-w-[130px]">Tanggal</th>
+              <th class="py-3 px-2.5 min-w-[165px]">Type Packaging (List)</th>
+              <th class="py-3 px-2.5 min-w-[85px] text-center">No. Rak</th>
+              <!-- Kolom Item Maintenance dirender dinamis sesuai Master_Items Google Sheets -->
+              <th class="py-3 px-2.5 min-w-[160px]">Keterangan</th>
+              <th class="py-3 px-2 text-center w-10">Hapus</th>
+            </tr>
+          </thead>
+          <tbody id="preview-tbody" class="divide-y divide-slate-200">
+            <tr>
+              <td colspan="20" class="py-12 text-center text-slate-400 font-semibold">
+                Upload file PDF atau foto formulir untuk mulai ekstraksi otomatis.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-4 px-4 text-center border-t border-slate-200 bg-white text-xs font-semibold text-slate-500">
+    © 2026 - Internal System Administrasi Logistic KBI | Developed by Mas_Arie [WA:0812-2119-0018]
+  </footer>
+
+  <script>
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbySBE0MVoow_u0MIaKcq9UwJnFyGGDIqD4P3yLqUIUw890EgYCEMsNX0w5sMMQV9Kbd-A/exec";
+
+    // Daftar default terbaru sesuai Master_Items di Google Sheets
+    let masterItemColumns = [
+      'WELDING', 'CAT PAINTING', 'PLASTIK COVER', 'RODA',
+      'IMPRA BOARD', 'TOWING', 'STOPPER', 'PARTISI',
+      'PIPA IVORY', 'HYDRAULIC', 'MANGKOK TROLY', 'SPRING GAS',
+      'CLEANING', 'OTHER'
+    ];
+
+    const DEFAULT_PKG_LIST = [
+      '3MOA', 'RAK BESI WIP', 'TROLI MOLDING', 'RAK PIPA WIP',
+      'D26A', '560B', 'DAISHA WIP', 'D40L', 'Y415', 'D14N', '25J', '22MY',
+      '5H45W', 'D40D', 'IPI 560B', 'TL4A', 'VT-01', 'LACF'
+    ];
+
+    let masterPackagingList = [...DEFAULT_PKG_LIST];
+    let parsedRecords = [];
+
+    // Setup PDF.js Worker
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      const savedKey = localStorage.getItem('kbi_gemini_api_key');
+      if (savedKey) document.getElementById('gemini-key-input').value = savedKey;
+      renderDynamicTableHeaders();
+      fetchMasterDataFromServer();
+    });
+
+    function saveGeminiKeyLocal(val) {
+      localStorage.setItem('kbi_gemini_api_key', (val || '').trim());
+    }
+
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-container');
+      const bg = type === 'error' ? 'bg-rose-600' : (type === 'info' ? 'bg-slate-900' : 'bg-emerald-600');
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl text-white text-xs font-bold shadow-xl ${bg}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3800);
+    }
+
+    function setLoading(show, title = 'Memproses...', text = '') {
+      const loader = document.getElementById('loader');
+      document.getElementById('loader-title').textContent = title;
+      document.getElementById('loader-text').textContent = text;
+      if (show) { loader.classList.remove('hidden'); loader.classList.add('flex'); }
+      else { loader.classList.add('hidden'); loader.classList.remove('flex'); }
+    }
+
+    // Ambil Daftar Master_Items & Master_Packaging langsung dari Google Sheets
+    async function fetchMasterDataFromServer() {
+      const badge = document.getElementById('master-sync-status');
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'getInitialData', payload: {} })
+        });
+        const json = await res.json();
+        if (json && json.success) {
+          if (Array.isArray(json.items) && json.items.length > 0) {
+            masterItemColumns = json.items.map(i => String(i).trim().toUpperCase());
+          }
+          if (Array.isArray(json.packagingTypes)) {
+            masterPackagingList = Array.from(new Set([...DEFAULT_PKG_LIST, ...json.packagingTypes])).sort();
+          }
+          badge.textContent = `Sinkron: ${masterPackagingList.length} Tipe • ${masterItemColumns.length} Item Kerusakan`;
+          badge.className = 'text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+        }
+      } catch (e) {
+        badge.textContent = 'Menggunakan Daftar Master Bawaan';
+      }
+      renderMasterDatalist();
+      renderDynamicTableHeaders();
+      if (parsedRecords.length > 0) renderEditableTable();
+    }
+
+    function renderDynamicTableHeaders() {
+      const theadRow = document.getElementById('preview-thead-row');
+      if (!theadRow) return;
+      const itemThs = masterItemColumns.map(col =>
+        `<th class="py-3 px-2 text-center whitespace-nowrap border-x border-slate-700/60" title="${col}">${col}</th>`
+      ).join('');
+
+      theadRow.innerHTML = `
+        <th class="py-3 px-2.5 text-center w-9">No</th>
+        <th class="py-3 px-2.5 min-w-[130px]">Tanggal</th>
+        <th class="py-3 px-2.5 min-w-[165px]">Type Packaging (List)</th>
+        <th class="py-3 px-2.5 min-w-[85px] text-center">No. Rak</th>
+        ${itemThs}
+        <th class="py-3 px-2.5 min-w-[160px]">Keterangan</th>
+        <th class="py-3 px-2 text-center w-10">Hapus</th>
+      `;
+    }
+
+    function renderMasterDatalist() {
+      const dl = document.getElementById('master-pkg-datalist');
+      dl.innerHTML = masterPackagingList.map(p => `<option value="${p}">`).join('');
+    }
+
+    // =========================================================================
+    // HANDLE UPLOAD: PDF, GAMBAR (JPG/PNG), ATAU EXCEL
+    // =========================================================================
+    async function handleDocumentUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const ext = file.name.split('.').pop().toLowerCase();
+      document.getElementById('file-drop-label').textContent = `File: ${file.name}`;
+
+      if (['xlsx', 'xls', 'csv'].includes(ext)) {
+        parseExcelFile(file);
+        return;
+      }
+
+      const apiKey = document.getElementById('gemini-key-input').value.trim();
+      if (!apiKey) {
+        showToast('Masukkan Gemini API Key terlebih dahulu untuk membaca PDF/Foto!', 'error');
+        document.getElementById('gemini-key-input').focus();
+        event.target.value = '';
+        return;
+      }
+
+      try {
+        if (ext === 'pdf') {
+          await processPdfWithGemini(file, apiKey);
+        } else {
+          await processImageWithGemini(file, apiKey);
+        }
+      } catch (err) {
+        setLoading(false);
+        showToast('Gagal memindai dokumen: ' + err.message, 'error');
+      }
+    }
+
+    // Render setiap halaman PDF menjadi gambar JPEG lalu kirim ke Gemini Vision
+    async function processPdfWithGemini(file, apiKey) {
+      setLoading(true, 'Membaca File PDF...', 'Mengonversi halaman PDF menjadi gambar resolusi tinggi...');
+      const arrayBuffer = await file.arrayBuffer();
+      const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const totalPages = pdfDoc.numPages;
+
+      let allExtracted = [];
+
+      for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+        setLoading(true, `Memindai Halaman ${pageNum} dari ${totalPages}...`, 'AI sedang mengenali tulisan tangan & tanda centang...');
+        const page = await pdfDoc.getPage(pageNum);
+        const viewport = page.getViewport({ scale: 2.0 });
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        const base64Data = canvas.toDataURL('image/jpeg', 0.88).split(',')[1];
+
+        const pageRows = await callGeminiVisionOCR(base64Data, 'image/jpeg', apiKey);
+        allExtracted = allExtracted.concat(pageRows);
+      }
+
+      setLoading(false);
+      parsedRecords = allExtracted;
+      renderEditableTable();
+      showToast(`Selesai! ${parsedRecords.length} baris berhasil diekstrak dari ${totalPages} halaman PDF.`, 'success');
+    }
+
+    async function processImageWithGemini(file, apiKey) {
+      setLoading(true, 'Memindai Foto Formulir...', 'AI sedang membaca tulisan tangan & centang...');
+      const base64Data = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(',')[1]);
+        reader.readAsDataURL(file);
+      });
+
+      const rows = await callGeminiVisionOCR(base64Data, file.type || 'image/jpeg', apiKey);
+      setLoading(false);
+      parsedRecords = rows;
+      renderEditableTable();
+      showToast(`Berhasil mengekstrak ${parsedRecords.length} baris dari foto!`, 'success');
+    }
+
+    async function callGeminiVisionOCR(base64Image, mimeType, apiKey) {
+      const prompt = `
+Anda adalah sistem OCR presisi tinggi untuk formulir pabrik "DAILY ACTIVITY MAINTENANCE PACKAGING" milik P.T. Kyoraku Blowmolding Indonesia.
+Tugas Anda mengekstrak seluruh baris tabel tulisan tangan dari gambar formulir ini (baik format formulir lama 9 kolom maupun format baru) dan memetakannya ke struktur master item terbaru.
+
+Aturan ketat pembacaan & pemetaan:
+1. Perhatikan judul "Bulan : [BULAN] [TAHUN]" di bagian atas formulir (misal NOVEMBER 2026 -> tahun 2026, bulan 11).
+2. Kolom "Hari/Tanggal" hanya ditulis di baris pertama setiap tanggal baru (misal "SENIN/02", "SELASA/03", "RABU/04", "KAMIS/05", "JUMAT/06", "SABTU/07"). Baris-baris di bawahnya yang kolom tanggalnya kosong mewarisi tanggal yang sama sampai muncul tanggal berikutnya! Format output wajib "YYYY-MM-DD".
+3. Kolom "TYPE PACKAGING" adalah tulisan tangan kode part/rak. Cocokkan semirip mungkin dengan daftar standar berikut jika tulisan tangan agak miring: ${JSON.stringify(masterPackagingList)}.
+   - Koreksi tulisan tangan umum: "3M0A" / "3MO4" / "3 MOA" -> "3MOA", "DAISHAW IP" / "DAISHAWIP" / "DAISHA WIN" -> "DAISHA WIP", "D264" / "026A" / "O26A" -> "D26A", "D400" / "P400" -> "D40D", "D401" / "048L" -> "D40L", "5H45W" / "SH45W" / "TH4SW" -> "5H45W", "IPI 560B" / "1P1560B" -> "IPI 560B", "RAK PIPA WIP" / "RAE PIRA WIP" -> "RAK PIPA WIP".
+4. Kolom "NOMOR RAK": isi nomornya jika ada (misal "27", "003", "48"), jika kosong atau tanda strip "-" isi "-".
+5. Pemetaan ITEM MAINTENANCE ke daftar master terbaru: ${JSON.stringify(masterItemColumns)}.
+   - Jika di formulir lama tercentang kolom "CAT", petakan menjadi "CAT PAINTING" (jika ada di daftar master).
+   - Jika di formulir lama tercentang kolom "OTHER" dan keterangannya menyebut "Ivory" / "Ganti Ivory", petakan menjadi "PIPA IVORY" (dan hapus "OTHER" jika tidak ada item lain).
+   - Jika di formulir lama tercentang kolom "OTHER" dan keterangannya menyebut "Hidrolik" / "Hidro" / "Hydraulic", petakan menjadi "HYDRAULIC".
+   - Jika keterangan menyebut "Stopper", petakan menjadi "STOPPER". Jika menyebut "Mangkok", petakan menjadi "MANGKOK TROLY". Jika menyebut "Spring Gas", petakan menjadi "SPRING GAS".
+   - Masukkan HANYA nama item yang valid dari daftar master di atas.
+6. Kolom paling kanan adalah "Keterangan" (misal "Ganti Ivory", "Ganti Hidrolik", "Rakit Baru", "Buat Adresing CB1-2"). Jika tertulis "Rakit Baru" atau pembuatan unit baru, awali keterangan dengan "[NEW - RAK PACKAGING] ".
+
+Kembalikan HANYA JSON array valid tanpa markdown \`\`\`json:
+[
+  {
+    "tgl": "2026-11-02",
+    "pkg": "3MOA",
+    "rak": "27",
+    "items": ["WELDING", "PLASTIK COVER"],
+    "ket": ""
+  }
+]
+      `;
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { text: prompt },
+              { inline_data: { mime_type: mimeType, data: base64Image } }
+            ]
+          }],
+          generationConfig: {
+            temperature: 0.1,
+            responseMimeType: 'application/json'
+          }
+        })
+      });
+
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData?.error?.message || `Gemini API Error (${response.status})`);
+      }
+
+      const data = await response.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+      const cleaned = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+      const parsed = JSON.parse(cleaned);
+
+      return Array.isArray(parsed) ? parsed.map(r => ({
+        tgl: String(r.tgl || '').slice(0, 10),
+        pkg: String(r.pkg || '').trim().toUpperCase(),
+        rak: String(r.rak || '-').trim().toUpperCase() || '-',
+        items: Array.isArray(r.items) ? r.items.map(i => String(i).trim().toUpperCase()) : [],
+        ket: String(r.ket || '').trim()
+      })) : [];
+    }
+
+    // =========================================================================
+    // TABEL KOREKSI INTERAKTIF (BISA EDIT TANGGAL, PILIH LIST TYPE, CENTANG ITEM)
+    // =========================================================================
+    function renderEditableTable() {
+      const tbody = document.getElementById('preview-tbody');
+      const badge = document.getElementById('summary-badge');
+      const btnSubmit = document.getElementById('btn-submit-import');
+      const btnClear = document.getElementById('btn-clear-preview');
+      const totalCols = masterItemColumns.length + 6;
+
+      if (parsedRecords.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${totalCols}" class="py-12 text-center text-slate-400 font-semibold">Belum ada baris data. Klik "+ Tambah Baris" atau upload dokumen.</td></tr>`;
+        badge.textContent = '0 baris data.';
+        btnSubmit.disabled = true;
+        return;
+      }
+
+      badge.innerHTML = `<span class="text-emerald-700">Total <b>${parsedRecords.length} baris</b> siap dikoreksi & disimpan.</span>`;
+      btnSubmit.disabled = false;
+      btnClear.classList.remove('hidden');
+
+      tbody.innerHTML = parsedRecords.map((row, idx) => {
+        const isUnlistedPkg = row.pkg && !masterPackagingList.includes(row.pkg);
+        const itemCheckboxes = masterItemColumns.map(col => {
+          const checked = row.items.includes(col);
+          return `
+            <td class="py-1.5 px-1 text-center border-x border-slate-100 ${checked ? 'bg-emerald-50/50' : ''}">
+              <input type="checkbox" ${checked ? 'checked' : ''}
+                title="${col}"
+                onchange="toggleRowItem(${idx}, '${col.replace(/'/g, "\\'")}', this.checked)"
+                class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
+            </td>
+          `;
+        }).join('');
+
+        return `
+          <tr class="hover:bg-blue-50/30 transition-colors">
+            <td class="py-2 px-2.5 text-center font-bold text-slate-500">${idx + 1}</td>
+            <td class="py-1.5 px-2">
+              <input type="date" value="${row.tgl}"
+                onchange="updateRowField(${idx}, 'tgl', this.value)"
+                class="w-full px-2 py-1 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white text-xs font-semibold outline-none focus:ring-1 focus:ring-blue-600" />
+            </td>
+            <td class="py-1.5 px-2">
+              <input type="text" list="master-pkg-datalist" value="${row.pkg}"
+                onchange="updateRowField(${idx}, 'pkg', this.value.toUpperCase())"
+                title="${isUnlistedPkg ? 'Tipe belum ada di Master (periksa apakah salah baca OCR)' : 'Sesuai Master Packaging'}"
+                class="w-full px-2.5 py-1 rounded-lg border text-xs font-extrabold uppercase outline-none focus:ring-1 focus:ring-blue-600 ${
+                  isUnlistedPkg ? 'border-amber-400 bg-amber-50 text-amber-900' : 'border-slate-200 bg-slate-50 text-slate-900'
+                }" />
+            </td>
+            <td class="py-1.5 px-2">
+              <input type="text" value="${row.rak}"
+                onchange="updateRowField(${idx}, 'rak', this.value.toUpperCase() || '-')"
+                class="w-full px-2 py-1 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white text-xs font-bold text-center uppercase outline-none focus:ring-1 focus:ring-blue-600" />
+            </td>
+            ${itemCheckboxes}
+            <td class="py-1.5 px-2">
+              <input type="text" value="${row.ket}" placeholder="-"
+                onchange="updateRowField(${idx}, 'ket', this.value)"
+                class="w-full px-2 py-1 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white text-xs outline-none focus:ring-1 focus:ring-blue-600" />
+            </td>
+            <td class="py-1.5 px-2 text-center">
+              <button type="button" onclick="deletePreviewRow(${idx})" title="Hapus baris ini"
+                class="p-1 text-rose-600 hover:bg-rose-50 rounded-lg cursor-pointer">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function updateRowField(idx, field, val) {
+      if (!parsedRecords[idx]) return;
+      parsedRecords[idx][field] = val.trim();
+      if (field === 'pkg') renderEditableTable();
+    }
+
+    function toggleRowItem(idx, itemName, isChecked) {
+      if (!parsedRecords[idx]) return;
+      const set = new Set(parsedRecords[idx].items);
+      if (isChecked) set.add(itemName);
+      else set.delete(itemName);
+      parsedRecords[idx].items = Array.from(set);
+      renderEditableTable();
+    }
+
+    function addEmptyManualRow() {
+      const lastDate = parsedRecords.length ? parsedRecords[parsedRecords.length - 1].tgl : new Date().toISOString().slice(0, 10);
+      parsedRecords.push({
+        tgl: lastDate,
+        pkg: '',
+        rak: '-',
+        items: [],
+        ket: ''
+      });
+      renderEditableTable();
+    }
+
+    function clearParsedData() {
+      parsedRecords = [];
+      document.getElementById('doc-file-input').value = '';
+      document.getElementById('file-drop-label').textContent = 'Klik untuk memilih File PDF / Foto Form / Excel';
+      document.getElementById('btn-clear-preview').classList.add('hidden');
+      renderEditableTable();
+    }
+
+    // =========================================================================
+    // PARSER EXCEL CADANGAN & DOWNLOAD TEMPLATE
+    // =========================================================================
+    function downloadExcelTemplate() {
+      const headers = ['TANGGAL', 'TYPE PACKAGING', 'NOMOR RAK', ...masterItemColumns, 'KETERANGAN'];
+      const sampleRow1 = ['2026-10-01', '3MOA', '27', ...masterItemColumns.map(c => (c === 'WELDING' || c === 'PLASTIK COVER') ? 'V' : ''), ''];
+      const sampleRow2 = ['2026-10-01', 'DAISHA WIP', '20', ...masterItemColumns.map(c => (c === 'RODA' || c === 'PIPA IVORY') ? 'V' : ''), 'Ganti Ivory'];
+      const ws = XLSX.utils.aoa_to_sheet([headers, sampleRow1, sampleRow2]);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Template_Import');
+      XLSX.writeFile(wb, 'Template_Import_Maintenance_Packaging_KBI.xlsx');
+      showToast('Template Excel sesuai Master_Items terbaru diunduh!', 'success');
+    }
+
+    function parseExcelFile(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const workbook = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+        const rows = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]], { defval: '' });
+        parsedRecords = rows.map(row => {
+          const norm = {};
+          Object.keys(row).forEach(k => norm[k.trim().toUpperCase()] = row[k]);
+          const items = masterItemColumns.filter(c => ['V', '✓', '1', 'YA', 'X', 'TRUE'].includes(String(norm[c] || '').trim().toUpperCase()));
+          return {
+            tgl: String(norm['TANGGAL'] || '').slice(0, 10),
+            pkg: String(norm['TYPE PACKAGING'] || '').trim().toUpperCase(),
+            rak: String(norm['NOMOR RAK'] || '-').trim().toUpperCase() || '-',
+            items,
+            ket: String(norm['KETERANGAN'] || '').trim()
+          };
+        }).filter(r => r.tgl && r.pkg);
+        renderEditableTable();
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // =========================================================================
+    // SUBMIT HASIL KOREKSI KE GOOGLE SHEETS
+    // =========================================================================
+    async function submitBulkImport() {
+      const adminPassword = document.getElementById('admin-pass-input').value.trim();
+      if (!adminPassword) {
+        showToast('Masukkan Password Admin terlebih dahulu!', 'error');
+        document.getElementById('admin-pass-input').focus();
+        return;
+      }
+
+      const validRows = parsedRecords.filter(r => r.tgl && r.pkg);
+      if (validRows.length === 0) {
+        showToast('Pastikan kolom Tanggal & Type Packaging tidak kosong.', 'error');
+        return;
+      }
+
+      try {
+        setLoading(true, 'Menyimpan ke Google Sheets...', `Mengirim ${validRows.length} baris hasil koreksi...`);
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'bulkImportLogs',
+            payload: {
+              adminPassword,
+              records: validRows
+            }
+          })
+        });
+        const json = await res.json();
+        setLoading(false);
+
+        if (json && json.success) {
+          showToast(`Sukses! ${json.importedCount} baris tersimpan ke Google Sheets.`, 'success');
+          clearParsedData();
+        } else {
+          showToast(json?.message || 'Gagal menyimpan data.', 'error');
+        }
+      } catch (err) {
+        setLoading(false);
+        showToast('Error koneksi: ' + err.message, 'error');
+      }
+    }
+  </script>
+</body>
+</html>
