@@ -187,7 +187,7 @@
           <div class="flex items-start justify-between">
             <div>
               <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">
-                <i data-lucide="wrench" class="w-3.5 h-3.5"></i> Rak Repair
+                <i data-lucide="wrench" class="w-3.5 h-3.5"></i> Total Rak Repair
               </span>
               <div class="flex items-baseline gap-3 mt-3">
                 <p id="pub-kpi-repair" class="text-4xl sm:text-5xl font-extrabold text-slate-900">0</p>
@@ -217,7 +217,7 @@
           <div class="flex items-start justify-between">
             <div>
               <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
-                <i data-lucide="package-plus" class="w-3.5 h-3.5"></i> Rak New (Baru)
+                <i data-lucide="package-plus" class="w-3.5 h-3.5"></i> Total Rak New (Baru)
               </span>
               <div class="flex items-baseline gap-3 mt-3">
                 <p id="pub-kpi-new" class="text-4xl sm:text-5xl font-extrabold text-slate-900">0</p>
@@ -248,7 +248,7 @@
         <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-1">
-              <h3 class="text-base font-extrabold text-slate-900">Grafik Total Rak yang Di-Repair</h3>
+              <h3 class="text-base font-extrabold text-slate-900">Grafik PIE Rak yang Di-Repair</h3>
               <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700">Proporsi Tipe</span>
             </div>
             <p class="text-xs text-slate-500 mb-4">Sebaran unit packaging yang masuk perbaikan pada periode terpilih</p>
@@ -1179,8 +1179,10 @@
     const GAS_URL = "https://script.google.com/macros/s/AKfycbySBE0MVoow_u0MIaKcq9UwJnFyGGDIqD4P3yLqUIUw890EgYCEMsNX0w5sMMQV9Kbd-A/exec";
 
     const DEFAULT_ITEMS = [
-      'WELDING', 'CAT', 'PLASTIK COVER', 'RODA',
-      'IMPRA BOARD', 'TOWING', 'CLEANING', 'PARTISI', 'OTHER'
+      'WELDING', 'CAT PAINTING', 'PLASTIK COVER', 'RODA',
+      'IMPRA BOARD', 'TOWING', 'STOPPER', 'PARTISI',
+      'PIPA IVORY', 'HYDRAULIC', 'MANGKOK TROLY', 'SPRING GAS',
+      'CLEANING', 'OTHER'
     ];
 
     const DEFAULT_PACKAGING_TYPES = [
@@ -2581,8 +2583,8 @@
       let msg = `*LAPORAN DAILY ACTIVITY MAINTENANCE PACKAGING*\n`;
       msg += `P.T. Kyoraku Blowmolding Indonesia\n`;
       msg += `Periode: *${periodTitle}*\n`;
-      msg += `• Rak Repair: *${repairRows.length} unit*\n`;
-      msg += `• Rak Baru (New): *${newRows.length} unit*\n\n`;
+      msg += `• Total Rak Repair: *${repairRows.length} unit*\n`;
+      msg += `• Total Rak Baru (New): *${newRows.length} unit*\n\n`;
       msg += `*Rekap Item Repair:*\n${summaryLines}\n`;
 
       if (pdfUrl) {
