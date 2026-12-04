@@ -1,0 +1,3136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Daily Activity Maintenance Packaging - PT. KBI</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            kbi: {
+              red: '#FF2A00',
+              dark: '#0F172A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- QRCode Generator & Scanner CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <!-- Chart.js untuk Grafik Pie & Kerusakan -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Apple Touch Icon (iOS Home Screen) dengan Logo KBI -->
+  <link rel="apple-touch-icon" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="%230F172A"/><rect x="96" y="86" width="320" height="256" rx="48" fill="%23FFFFFF"/><g transform="translate(136,114) scale(2)"><polygon points="8,27 34,17 34,83 8,73 18,50" fill="%23FF2A00"/><polygon points="38,15 57,8 57,92 38,85" fill="%23FF2A00"/><polygon points="63,8 82,15 82,85 63,92" fill="%23FF2A00"/><polygon points="86,17 112,27 102,50 112,73 86,83" fill="%23FF2A00"/></g><circle cx="392" cy="318" r="54" fill="%232563EB" stroke="%230F172A" stroke-width="10"/><path d="M411.5 298.5a16 16 0 0 0-21.2-2.2l9.5 9.5-5.6 5.6-9.5-9.5a16 16 0 0 0 2.2 21.2 16 16 0 0 0 18.6 2.8l14.8 14.8a4.5 4.5 0 0 0 6.4-6.4l-14.8-14.8a16 16 0 0 0-2.8-18.6z" fill="%23FFFFFF"/><text x="256" y="408" text-anchor="middle" fill="%23FFFFFF" font-family="Arial,sans-serif" font-weight="800" font-size="38" letter-spacing="2">MAINTENANCE</text><text x="256" y="446" text-anchor="middle" fill="%2338BDF8" font-family="Arial,sans-serif" font-weight="700" font-size="24" letter-spacing="4">PACKAGING • KBI</text></svg>' />
+
+  <!-- PWA Manifest Data URI dengan Ikon Custom KBI Maintenance -->
+  <link rel="manifest" id="pwa-manifest" href='data:application/manifest+json,{
+    "name": "Daily Maintenance Packaging - PT. KBI",
+    "short_name": "KBI Maint",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#0F172A",
+    "theme_color": "#0F172A",
+    "description": "Sistem Daily Activity Maintenance & Registrasi QR Packaging PT. Kyoraku Blowmolding Indonesia",
+    "icons": [
+      {
+        "src": "data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22><rect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%230F172A%22/><rect x=%2296%22 y=%2286%22 width=%22320%22 height=%22256%22 rx=%2248%22 fill=%22%23FFFFFF%22/><g transform=%22translate(136,114) scale(2)%22><polygon points=%228,27 34,17 34,83 8,73 18,50%22 fill=%22%23FF2A00%22/><polygon points=%2238,15 57,8 57,92 38,85%22 fill=%22%23FF2A00%22/><polygon points=%2263,8 82,15 82,85 63,92%22 fill=%22%23FF2A00%22/><polygon points=%2286,17 112,27 102,50 112,73 86,83%22 fill=%22%23FF2A00%22/></g><circle cx=%22392%22 cy=%22318%22 r=%2254%22 fill=%22%232563EB%22 stroke=%22%230F172A%22 stroke-width=%2210%22/><path d=%22M411.5 298.5a16 16 0 0 0-21.2-2.2l9.5 9.5-5.6 5.6-9.5-9.5a16 16 0 0 0 2.2 21.2 16 16 0 0 0 18.6 2.8l14.8 14.8a4.5 4.5 0 0 0 6.4-6.4l-14.8-14.8a16 16 0 0 0-2.8-18.6z%22 fill=%22%23FFFFFF%22/><text x=%22256%22 y=%22408%22 text-anchor=%22middle%22 fill=%22%23FFFFFF%22 font-family=%22Arial,sans-serif%22 font-weight=%22800%22 font-size=%2238%22 letter-spacing=%222%22>MAINTENANCE</text><text x=%22256%22 y=%22446%22 text-anchor=%22middle%22 fill=%22%2338BDF8%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 font-size=%2224%22 letter-spacing=%224%22>PACKAGING • KBI</text></svg>",
+        "sizes": "512x512",
+        "type": "image/svg+xml",
+        "purpose": "any maskable"
+      }
+    ]
+  }' />
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    @media (min-width: 768px) {
+      #desktop-sidebar { display: flex; }
+      #mobile-bottom-nav { display: none; }
+      #main-wrapper { margin-left: 16.5rem; padding-bottom: 2rem; }
+    }
+    @media (max-width: 767px) {
+      #desktop-sidebar { display: none; }
+      #mobile-bottom-nav { display: flex; }
+      #main-wrapper { margin-left: 0; padding-bottom: 5.5rem; }
+    }
+
+    .check-card {
+      transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+      user-select: none;
+    }
+    .check-card:active { transform: scale(0.97); }
+
+    /* Print Mode Styling */
+    @media print {
+      body * { visibility: hidden; }
+      body.printing-form #print-area, body.printing-form #print-area * { visibility: visible; }
+      body.printing-form #print-area {
+        position: absolute; left: 0; top: 0; width: 100%;
+        background: #fff !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important;
+      }
+      body.printing-qr #qr-print-sheet, body.printing-qr #qr-print-sheet * { visibility: visible; }
+      body.printing-qr #qr-print-sheet {
+        position: absolute; left: 0; top: 0; width: 100%;
+        background: #fff !important; padding: 8mm !important; margin: 0 !important;
+      }
+      .no-print { display: none !important; }
+      table.form-matrix { width: 100%; border-collapse: collapse; font-size: 9pt; }
+      table.form-matrix th, table.form-matrix td {
+        border: 1px solid #000 !important; padding: 3px 5px !important; color: #000 !important;
+      }
+      @page { size: A4 portrait; margin: 10mm; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- LOADING OVERLAY -->
+  <div id="global-loader" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-[9998] hidden items-center justify-center">
+    <div class="bg-white rounded-2xl p-6 shadow-2xl border border-slate-200 flex flex-col items-center gap-3 max-w-xs mx-4">
+      <div class="w-10 h-10 border-4 border-[#FF2A00] border-t-transparent rounded-full animate-spin"></div>
+      <p id="loader-text" class="text-sm font-semibold text-slate-700 text-center">Memproses data...</p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PUBLIC LANDING DASHBOARD (TAMPIL SEBELUM LOGIN)                       -->
+  <!-- ===================================================================== -->
+  <div id="public-landing-screen" class="min-h-screen bg-slate-50 text-slate-900">
+    <!-- Top Navbar Publik -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-center p-1.5 shrink-0">
+            <svg viewBox="0 0 120 100" class="w-full h-full">
+              <polygon points="8,27 34,17 34,83 8,73 18,50" fill="#FF2A00"/>
+              <polygon points="38,15 57,8 57,92 38,85" fill="#FF2A00"/>
+              <polygon points="63,8 82,15 82,85 63,92" fill="#FF2A00"/>
+              <polygon points="86,17 112,27 102,50 112,73 86,83" fill="#FF2A00"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-[10px] font-extrabold tracking-wider uppercase text-[#FF2A00] block">P.T. Kyoraku Blowmolding Indonesia</span>
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">Monitoring Maintenance Packaging</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="preview-badge-public" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+            Mode Preview
+          </span>
+          <button id="btn-install-pwa-public" type="button" onclick="installPWA()"
+            class="hidden px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold items-center gap-1.5 cursor-pointer">
+            <i data-lucide="download" class="w-4 h-4 text-[#FF2A00]"></i>
+            <span class="hidden sm:inline">Install App</span>
+          </button>
+          <button type="button" onclick="openLoginModal()"
+            class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-800 text-white text-xs font-extrabold shadow-md flex items-center gap-2 transition-all cursor-pointer">
+            <i data-lucide="log-in" class="w-4 h-4 text-sky-400"></i>
+            <span>Login Input / Admin</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <!-- Filter By Date Range Bar (Start - End Periode) -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-rose-50 text-[#FF2A00] flex items-center justify-center shrink-0">
+            <i data-lucide="calendar-range" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-extrabold text-slate-900">Filter Periode Laporan (Start - End)</h2>
+            <p id="pub-compare-subtitle" class="text-xs text-slate-500">Perbandingan otomatis terhadap periode sebelumnya</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-0.5">Start Date</label>
+            <input type="date" id="pub-start-date" onchange="renderPublicDashboard()"
+              class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-xs sm:text-sm font-extrabold text-slate-900 focus:ring-2 focus:ring-blue-600 outline-none cursor-pointer" />
+          </div>
+          <span class="text-slate-400 font-bold mt-4">—</span>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-0.5">End Date</label>
+            <input type="date" id="pub-end-date" onchange="renderPublicDashboard()"
+              class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-xs sm:text-sm font-extrabold text-slate-900 focus:ring-2 focus:ring-blue-600 outline-none cursor-pointer" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 KPI CARDS UTAMA INTERAKTIF: TOTAL RAK REPAIR & TOTAL RAK NEW -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-start">
+        <!-- Card 1: Total Rak Repair (Klik untuk detail per Type) -->
+        <div onclick="togglePublicCardDetail('repair')" role="button" tabindex="0"
+          class="bg-white hover:border-blue-400 rounded-3xl p-6 border border-slate-200/80 shadow-xs transition-all cursor-pointer group">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Total Rak Repair</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                  Klik Detail
+                </span>
+              </div>
+              <div class="flex items-baseline gap-2 mt-2">
+                <p id="pub-kpi-repair" class="text-4xl sm:text-5xl font-extrabold text-slate-900">0</p>
+                <span class="text-sm font-bold text-slate-400">unit</span>
+              </div>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+              <i data-lucide="wrench" class="w-6 h-6"></i>
+            </div>
+          </div>
+
+          <div id="pub-kpi-repair-trend" class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2 text-xs font-bold text-slate-500">
+            <span>Membandingkan dengan periode lalu...</span>
+          </div>
+
+          <!-- Panel Detail Breakdown Rak Repair (Muncul saat Card diklik) -->
+          <div id="pub-repair-detail-drawer" class="hidden mt-4 pt-3.5 border-t border-dashed border-slate-200 space-y-2">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-blue-700">Rincian Rak Di-Repair per Type:</p>
+            <div id="pub-repair-detail-list" class="grid grid-cols-2 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Card 2: Total Rak New (Klik untuk detail per Type) -->
+        <div onclick="togglePublicCardDetail('new')" role="button" tabindex="0"
+          class="bg-white hover:border-rose-400 rounded-3xl p-6 border border-slate-200/80 shadow-xs transition-all cursor-pointer group">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Total Rak New (Baru)</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-[#FF2A00] group-hover:bg-[#FF2A00] group-hover:text-white transition-colors">
+                  Klik Detail
+                </span>
+              </div>
+              <div class="flex items-baseline gap-2 mt-2">
+                <p id="pub-kpi-new" class="text-4xl sm:text-5xl font-extrabold text-slate-900">0</p>
+                <span class="text-sm font-bold text-slate-400">unit</span>
+              </div>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-[#FF2A00] flex items-center justify-center shrink-0">
+              <i data-lucide="package-plus" class="w-6 h-6"></i>
+            </div>
+          </div>
+
+          <div id="pub-kpi-new-trend" class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2 text-xs font-bold text-slate-500">
+            <span>Membandingkan dengan periode lalu...</span>
+          </div>
+
+          <!-- Panel Detail Breakdown Rak New (Muncul saat Card diklik) -->
+          <div id="pub-new-detail-drawer" class="hidden mt-4 pt-3.5 border-t border-dashed border-slate-200 space-y-2">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#FF2A00]">Rincian Rak Baru (New) per Type:</p>
+            <div id="pub-new-detail-list" class="grid grid-cols-2 gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 GRAFIK UTAMA: PIE RAK YANG DI-REPAIR & GRAFIK KERUSAKAN -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Grafik PIE Rak yang di-Repair -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-base font-extrabold text-slate-900">Grafik PIE Rak yang Di-Repair</h3>
+              <span id="pub-pie-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">0 Tipe</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">Proporsi unit packaging yang masuk perbaikan berdasarkan Type</p>
+          </div>
+
+          <div class="relative h-64 flex items-center justify-center">
+            <canvas id="pub-repair-pie-chart"></canvas>
+            <p id="pub-pie-empty" class="hidden text-xs font-semibold text-slate-400 text-center">Belum ada data repair pada periode ini.</p>
+          </div>
+
+          <div id="pub-pie-trend-note" class="mt-4 pt-3.5 border-t border-slate-100 text-xs font-semibold text-slate-600">
+            -
+          </div>
+        </div>
+
+        <!-- Grafik Kerusakan (Item Maintenance + Keterangan Naik/Turun) -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-base font-extrabold text-slate-900">Grafik Kerusakan (Item Maintenance)</h3>
+              <span id="pub-damage-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">0 Total</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">Jumlah item perbaikan beserta selisih naik/turun dari periode sebelumnya</p>
+            <div id="pub-damage-bars" class="space-y-3 max-h-72 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div id="pub-damage-trend-note" class="mt-4 pt-3.5 border-t border-slate-100 text-xs font-semibold text-slate-600">
+            -
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Publik -->
+      <footer class="pt-4 pb-6 text-center text-xs font-semibold text-slate-500 border-t border-slate-200/70">
+        © 2026 - Internal System Administrasi Logistic KBI | Developed by Mas_Arie [WA:0812-2119-0018]
+      </footer>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LOGIN MODAL (MUNCUL SAAT KLIK TOMBOL LOGIN DI DASHBOARD PUBLIK)       -->
+  <!-- ===================================================================== -->
+  <div id="login-screen" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-xs">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 p-7 sm:p-8 relative">
+      <button type="button" onclick="closeLoginModal()" title="Kembali ke Dashboard Publik"
+        class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-all cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Preview Mode Banner -->
+      <div id="preview-badge-login" class="hidden mb-5 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-start gap-2.5">
+        <i data-lucide="flask-conical" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+        <div>
+          <span class="font-bold">Mode Preview Aktif (IS_PREVIEW = true)</span>
+          <p class="text-amber-700 mt-0.5">Uji langsung login Teknisi (tanpa password) atau Admin (username: admin, pass: 123).</p>
+        </div>
+      </div>
+
+      <!-- Brand Header dengan Logo KBI -->
+      <div class="flex items-center gap-3.5 mb-6 pr-8">
+        <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center justify-center p-2 shrink-0">
+          <svg viewBox="0 0 120 100" class="w-full h-full">
+            <polygon points="8,27 34,17 34,83 8,73 18,50" fill="#FF2A00"/>
+            <polygon points="38,15 57,8 57,92 38,85" fill="#FF2A00"/>
+            <polygon points="63,8 82,15 82,85 63,92" fill="#FF2A00"/>
+            <polygon points="86,17 112,27 102,50 112,73 86,83" fill="#FF2A00"/>
+          </svg>
+        </div>
+        <div>
+          <span class="text-[10px] font-extrabold tracking-wider uppercase text-[#FF2A00]">P.T. Kyoraku Blowmolding Indonesia</span>
+          <h2 class="text-lg font-extrabold text-slate-900 leading-tight">Login Sistem Input</h2>
+        </div>
+      </div>
+
+      <!-- Switcher Role Login -->
+      <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 border border-slate-200 mb-5">
+        <button type="button" id="tab-btn-teknisi" onclick="switchLoginRole('Teknisi')"
+          class="py-2.5 px-3 rounded-lg text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 bg-white text-slate-900 shadow-xs cursor-pointer">
+          <i data-lucide="hard-hat" class="w-4 h-4 text-emerald-600"></i> Teknisi (Tanpa Pass)
+        </button>
+        <button type="button" id="tab-btn-admin" onclick="switchLoginRole('Admin')"
+          class="py-2.5 px-3 rounded-lg text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 text-slate-500 hover:text-slate-800 cursor-pointer">
+          <i data-lucide="shield-check" class="w-4 h-4 text-blue-600"></i> Admin / Leader
+        </button>
+      </div>
+
+      <!-- FORM LOGIN TEKNISI (TANPA PASSWORD) -->
+      <form id="login-form-teknisi" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Pilih / Ketik Nama Teknisi</label>
+          <div class="relative">
+            <i data-lucide="user-check" class="w-4 h-4 text-emerald-600 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="login-teknisi-name" list="teknisi-datalist" required placeholder="Pilih atau ketik nama Anda..."
+              class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none text-sm font-bold transition-all" />
+            <datalist id="teknisi-datalist"></datalist>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1.5">Teknisi masuk tanpa password untuk input Repair / New & scan QR.</p>
+        </div>
+
+        <button type="submit"
+          class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>Masuk Sebagai Teknisi</span>
+        </button>
+      </form>
+
+      <!-- FORM LOGIN ADMIN (PAKAI PASSWORD) -->
+      <form id="login-form-admin" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Username Admin</label>
+          <div class="relative">
+            <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="login-admin-username" required placeholder="Masukkan username admin"
+              class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none text-sm font-medium transition-all" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Password Admin</label>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="password" id="login-admin-password" required placeholder="••••••••"
+              class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none text-sm font-medium transition-all" />
+          </div>
+        </div>
+        <button type="submit"
+          class="w-full py-3.5 px-4 rounded-xl bg-slate-900 hover:bg-blue-800 text-white font-bold text-sm shadow-lg shadow-slate-900/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="shield" class="w-4 h-4"></i>
+          <span>Masuk Sebagai Admin</span>
+        </button>
+      </form>
+
+      <!-- Quick Login Demo (Hanya saat IS_PREVIEW = true) -->
+      <div id="demo-login-box" class="hidden mt-6 pt-5 border-t border-slate-200">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 text-center mb-2.5">Quick Login Demo</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="quickDemoLogin('Teknisi')"
+            class="py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-200 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="hard-hat" class="w-4 h-4"></i> Teknisi (No Pass)
+          </button>
+          <button type="button" onclick="quickDemoLogin('Admin')"
+            class="py-2.5 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-xs border border-blue-200 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="shield-check" class="w-4 h-4"></i> Admin / Leader
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN APPLICATION SHELL                                                -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="hidden min-h-screen">
+
+    <!-- DESKTOP FIXED SIDEBAR -->
+    <aside id="desktop-sidebar" class="fixed top-0 left-0 bottom-0 w-66 bg-slate-900 text-slate-200 flex-col justify-between z-40 border-r border-slate-800 no-print">
+      <div>
+        <div class="p-5 border-b border-slate-800/80">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-sm">
+              <svg viewBox="0 0 120 100" class="w-full h-full">
+                <polygon points="8,27 34,17 34,83 8,73 18,50" fill="#FF2A00"/>
+                <polygon points="38,15 57,8 57,92 38,85" fill="#FF2A00"/>
+                <polygon points="63,8 82,15 82,85 63,92" fill="#FF2A00"/>
+                <polygon points="86,17 112,27 102,50 112,73 86,83" fill="#FF2A00"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-[10px] font-extrabold tracking-widest uppercase text-[#FF2A00]">PT. KBI Logistic</p>
+              <h2 class="text-sm font-extrabold text-white leading-tight">Maint. Packaging</h2>
+            </div>
+          </div>
+        </div>
+
+        <nav class="p-4 space-y-1.5" id="sidebar-nav">
+          <button onclick="switchTab('dashboard')" data-tab="dashboard" id="nav-dashboard-desktop"
+            class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer">
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+            <span>Dashboard</span>
+          </button>
+          <button onclick="switchTab('input')" data-tab="input"
+            class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer">
+            <i data-lucide="qr-code" class="w-5 h-5"></i>
+            <span>Input & Scan Repair</span>
+          </button>
+          <button onclick="switchTab('racks')" data-tab="racks" id="nav-racks-desktop"
+            class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer">
+            <i data-lucide="package-plus" class="w-5 h-5"></i>
+            <span>Rak Baru & Label QR</span>
+          </button>
+          <button onclick="switchTab('logs')" data-tab="logs"
+            class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer">
+            <i data-lucide="table-2" class="w-5 h-5"></i>
+            <span>Log & Laporan</span>
+          </button>
+          <button onclick="switchTab('master')" data-tab="master" id="nav-master-desktop"
+            class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer">
+            <i data-lucide="settings-2" class="w-5 h-5"></i>
+            <span>Master Item & User</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-slate-800/80 space-y-3">
+        <button id="btn-install-pwa-sidebar" onclick="installPWA()"
+          class="hidden w-full py-2.5 px-3 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 text-sky-300 text-xs font-bold items-center justify-center gap-2 transition-all cursor-pointer">
+          <i data-lucide="download" class="w-4 h-4"></i> Install PWA App
+        </button>
+
+        <div class="bg-slate-800/70 rounded-xl p-3 flex items-center justify-between">
+          <div class="min-w-0">
+            <p id="sidebar-user-name" class="text-xs font-bold text-white truncate">User</p>
+            <span id="sidebar-user-role" class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-blue-500/20 text-sky-300 mt-0.5">Role</span>
+          </div>
+          <button onclick="logout()" title="Keluar"
+            class="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-700/70 transition-all cursor-pointer">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MOBILE FLOATING BOTTOM NAVIGATION -->
+    <nav id="mobile-bottom-nav" class="fixed bottom-3 left-3 right-3 bg-slate-900/95 backdrop-blur-md text-slate-300 rounded-2xl shadow-2xl border border-slate-700/70 z-40 px-1.5 py-1.5 justify-around items-center no-print">
+      <button onclick="switchTab('dashboard')" data-tab="dashboard" id="nav-dashboard-mobile"
+        class="mob-nav-btn flex flex-col items-center justify-center min-w-[54px] min-h-[46px] rounded-xl text-[10px] font-semibold transition-all">
+        <i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5"></i>
+        <span>Home</span>
+      </button>
+      <button onclick="switchTab('input')" data-tab="input"
+        class="mob-nav-btn flex flex-col items-center justify-center min-w-[54px] min-h-[46px] rounded-xl text-[10px] font-semibold transition-all">
+        <i data-lucide="scan-line" class="w-4 h-4 mb-0.5"></i>
+        <span>Repair</span>
+      </button>
+      <button onclick="switchTab('racks')" data-tab="racks" id="nav-racks-mobile"
+        class="mob-nav-btn flex flex-col items-center justify-center min-w-[54px] min-h-[46px] rounded-xl text-[10px] font-semibold transition-all">
+        <i data-lucide="qr-code" class="w-4 h-4 mb-0.5"></i>
+        <span>Rak/QR</span>
+      </button>
+      <button onclick="switchTab('logs')" data-tab="logs"
+        class="mob-nav-btn flex flex-col items-center justify-center min-w-[54px] min-h-[46px] rounded-xl text-[10px] font-semibold transition-all">
+        <i data-lucide="file-spreadsheet" class="w-4 h-4 mb-0.5"></i>
+        <span>Laporan</span>
+      </button>
+      <button onclick="switchTab('master')" data-tab="master" id="nav-master-mobile"
+        class="mob-nav-btn flex flex-col items-center justify-center min-w-[54px] min-h-[46px] rounded-xl text-[10px] font-semibold transition-all">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4 mb-0.5"></i>
+        <span>Master</span>
+      </button>
+    </nav>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <main id="main-wrapper" class="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
+
+      <!-- TOP BAR -->
+      <header class="flex flex-wrap items-center justify-between gap-3 mb-6 no-print">
+        <div class="flex items-center gap-3">
+          <div class="md:hidden w-10 h-10 rounded-xl bg-white border border-slate-200 p-1.5 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 120 100" class="w-full h-full">
+              <polygon points="8,27 34,17 34,83 8,73 18,50" fill="#FF2A00"/>
+              <polygon points="38,15 57,8 57,92 38,85" fill="#FF2A00"/>
+              <polygon points="63,8 82,15 82,85 63,92" fill="#FF2A00"/>
+              <polygon points="86,17 112,27 102,50 112,73 86,83" fill="#FF2A00"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 id="page-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Dashboard Maintenance</h1>
+              <span id="preview-pill-header" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                Mode Preview
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">P.T. Kyoraku Blowmolding Indonesia • Packaging Maintenance & Asset QR</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="openQrScannerModal()"
+            class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-blue-800 text-white shadow-xs text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer">
+            <i data-lucide="scan-line" class="w-4 h-4 text-sky-400"></i>
+            <span>Scan QR Rak</span>
+          </button>
+          <button onclick="syncDataFromServer()" title="Refresh Data"
+            class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/80 shadow-xs text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer">
+            <i data-lucide="refresh-cw" class="w-4 h-4 text-blue-600"></i>
+            <span class="hidden sm:inline">Sync</span>
+          </button>
+          <button onclick="logout()" class="md:hidden px-3 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: DASHBOARD                                          -->
+      <!-- ========================================================= -->
+      <section id="tab-dashboard" class="tab-section space-y-6">
+        <div class="bg-white/90 backdrop-blur-xs rounded-2xl p-4 border border-slate-200/70 shadow-xs flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-sm font-bold text-slate-700">
+            <i data-lucide="calendar" class="w-4 h-4 text-[#FF2A00]"></i>
+            <span>Periode Ringkasan:</span>
+          </div>
+          <input type="month" id="dash-month-filter" onchange="renderDashboard()"
+            class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-blue-600 outline-none" />
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Unit Di-Repair</span>
+              <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                <i data-lucide="wrench" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <p id="kpi-total-units" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</p>
+            <p class="text-xs text-slate-500 mt-1">Rak/unit di-repair bulan ini</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Rak / Trolley Baru</span>
+              <div class="w-9 h-9 rounded-xl bg-rose-50 text-[#FF2A00] flex items-center justify-center">
+                <i data-lucide="package-plus" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <p id="kpi-total-new-racks" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</p>
+            <p class="text-xs text-slate-500 mt-1">Rak baru dibuat bulan ini</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Item Terbanyak</span>
+              <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                <i data-lucide="hammer" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <p id="kpi-top-item" class="text-lg sm:text-xl font-extrabold text-slate-900 truncate">-</p>
+            <p id="kpi-top-item-count" class="text-xs text-slate-500 mt-1">0 kali perbaikan</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Packaging Terbanyak</span>
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <i data-lucide="boxes" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <p id="kpi-top-pkg" class="text-lg sm:text-xl font-extrabold text-slate-900 truncate">-</p>
+            <p id="kpi-top-pkg-count" class="text-xs text-slate-500 mt-1">0 unit masuk maintenance</p>
+          </div>
+        </div>
+
+        <!-- Breakdown Chart & Quick Actions -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200/70 shadow-xs">
+            <div class="mb-4">
+              <h3 class="text-base font-extrabold text-slate-900">Distribusi Item Maintenance</h3>
+              <p class="text-xs text-slate-500">Frekuensi perbaikan per item (termasuk item tambahan)</p>
+            </div>
+            <div id="item-breakdown-bars" class="space-y-3"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/70 shadow-xs flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 mb-1">Aktivitas Terbaru</h3>
+              <p class="text-xs text-slate-500 mb-4">5 catatan terakhir di lapangan</p>
+              <div id="recent-logs-list" class="space-y-3"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mt-5">
+              <button onclick="openQrScannerModal()"
+                class="py-3 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+                <i data-lucide="scan-line" class="w-4 h-4 text-sky-400"></i> Scan QR
+              </button>
+              <button onclick="switchTab('input')"
+                class="py-3 px-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+                <i data-lucide="plus" class="w-4 h-4"></i> Input Form
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail Per Type Packaging (Monthly Breakdown: Repair vs New) -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/70 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Detail Aktivitas Tiap Type Packaging (Bulan Ini)</h3>
+              <p class="text-xs text-slate-500">Rincian jumlah unit Repair dan unit Baru (New) per masing-masing tipe</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 uppercase">
+                  <th class="py-2.5 px-3">Type Packaging</th>
+                  <th class="py-2.5 px-3 text-center">Jumlah Repair</th>
+                  <th class="py-2.5 px-3 text-center">Jumlah Rak Baru (New)</th>
+                  <th class="py-2.5 px-3 text-center">Total Aktivitas</th>
+                  <th class="py-2.5 px-3">Kerusakan Terbanyak</th>
+                </tr>
+              </thead>
+              <tbody id="dash-type-detail-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: INPUT MAINTENANCE (REPAIR / NEW) & SCAN QR         -->
+      <!-- ========================================================= -->
+      <section id="tab-input" class="tab-section hidden">
+        <div class="max-w-3xl mx-auto bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/70 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+            <div>
+              <h2 id="form-input-title" class="text-lg font-extrabold text-slate-900">Form Daily Activity Packaging</h2>
+              <p class="text-xs text-slate-500">Pilih mode REPAIR (perbaikan) atau NEW (buat baru dari tipe yang ada)</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-scan-qr-form" onclick="openQrScannerModal()"
+                class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-blue-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm cursor-pointer">
+                <i data-lucide="camera" class="w-4 h-4 text-sky-400"></i> Scan QR Rak
+              </button>
+              <button type="button" id="btn-cancel-edit" onclick="resetMaintenanceForm()"
+                class="hidden px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+                Batal Edit
+              </button>
+            </div>
+          </div>
+
+          <!-- Switcher Mode: REPAIR vs NEW -->
+          <div id="activity-mode-switcher" class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 border border-slate-200 mb-5">
+            <button type="button" id="btn-mode-repair" onclick="switchActivityMode('REPAIR')"
+              class="py-2.5 px-3 rounded-lg text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 bg-white text-slate-900 shadow-xs cursor-pointer">
+              <i data-lucide="wrench" class="w-4 h-4 text-blue-600"></i> REPAIR (Perbaikan)
+            </button>
+            <button type="button" id="btn-mode-new" onclick="switchActivityMode('NEW')"
+              class="py-2.5 px-3 rounded-lg text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 text-slate-500 hover:text-slate-800 cursor-pointer">
+              <i data-lucide="package-plus" class="w-4 h-4 text-[#FF2A00]"></i> NEW (Buat Rak Baru)
+            </button>
+          </div>
+
+          <!-- Banner info jika hasil dari Scan QR -->
+          <div id="qr-scanned-banner" class="hidden mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+              <span id="qr-scanned-text" class="font-bold">Data rak berhasil diisi dari Scan QR!</span>
+            </div>
+            <button type="button" onclick="document.getElementById('qr-scanned-banner').classList.add('hidden')" class="text-emerald-700 font-bold cursor-pointer">✕</button>
+          </div>
+
+          <!-- FORM MODE 1: REPAIR -->
+          <form id="maintenance-form" class="space-y-5">
+            <input type="hidden" id="edit-log-id" value="" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Tanggal *</label>
+                <input type="date" id="inp-tanggal" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm font-semibold" />
+              </div>
+
+              <!-- Searchable Type Packaging (Mode REPAIR) -->
+              <div class="relative pkg-search-wrapper">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Type Packaging *</label>
+                <div class="relative">
+                  <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                  <input type="text" id="inp-type-pkg" autocomplete="off" required placeholder="Ketik cari tipe..."
+                    onfocus="openPkgDropdown('inp-type-pkg', false)"
+                    oninput="filterPkgDropdown('inp-type-pkg', false)"
+                    class="w-full pl-9 pr-8 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm font-bold uppercase" />
+                  <button type="button" onclick="clearPkgInput('inp-type-pkg', false)" title="Hapus"
+                    class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold cursor-pointer">✕</button>
+                </div>
+                <div id="dropdown-inp-type-pkg" class="hidden absolute z-30 left-0 right-0 mt-1.5 bg-white rounded-2xl shadow-xl border border-slate-200 max-h-56 overflow-y-auto py-1"></div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nomor Rak</label>
+                <input type="text" id="inp-nomor-rak" placeholder="Contoh: 27 / 003 / -"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm font-semibold" />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Pilih Item Maintenance (Bisa Lebih Dari 1) *</label>
+                <button type="button" onclick="openQuickAddItemModal()"
+                  class="text-xs font-bold text-blue-700 hover:text-blue-900 flex items-center gap-1 cursor-pointer">
+                  <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Tambah Item Baru
+                </button>
+              </div>
+              <div id="checklist-items-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Keterangan / Detail Perbaikan</label>
+              <input type="text" id="inp-keterangan" placeholder="Contoh: Ganti 2 roda swivel, las engsel pintu..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm" />
+            </div>
+
+            <div class="pt-2">
+              <button type="submit"
+                class="w-full py-3.5 px-5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm shadow-lg shadow-blue-700/20 flex items-center justify-center gap-2 transition-all cursor-pointer">
+                <i data-lucide="save" class="w-4 h-4"></i>
+                <span id="btn-submit-label">Simpan Aktivitas Repair</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- FORM MODE 2: NEW (BUAT BARU TYPE RAK YANG SUDAH ADA) -->
+          <form id="teknisi-new-rack-form" class="hidden space-y-5">
+            <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-start gap-2.5">
+              <i data-lucide="info" class="w-4 h-4 text-[#FF2A00] shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-bold">Pembuatan Rak / Trolley Baru (Dari Type Terdaftar)</span>
+                <p class="text-rose-700 mt-0.5">Unit baru akan otomatis masuk ke daftar aset QR Admin untuk dicetak stikernya dan tercatat di laporan harian.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Tanggal Pembuatan *</label>
+                <input type="date" id="tek-new-tgl" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm font-semibold" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Kategori Unit *</label>
+                <select id="tek-new-kategori"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold outline-none focus:ring-2 focus:ring-blue-600">
+                  <option value="RAK PACKAGING">RAK PACKAGING</option>
+                  <option value="TROLLEY">TROLLEY</option>
+                  <option value="DAISHA">DAISHA</option>
+                  <option value="PALLET BESI">PALLET BESI</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Searchable Type Packaging (Mode NEW - Ketik untuk filter) -->
+              <div class="relative pkg-search-wrapper">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Cari & Pilih Type Packaging *</label>
+                <div class="relative">
+                  <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                  <input type="text" id="tek-new-type-select" autocomplete="off" required placeholder="Ketik cari tipe rak..."
+                    onfocus="openPkgDropdown('tek-new-type-select', true)"
+                    oninput="filterPkgDropdown('tek-new-type-select', true)"
+                    class="w-full pl-9 pr-8 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm font-extrabold uppercase" />
+                  <button type="button" onclick="clearPkgInput('tek-new-type-select', true)" title="Hapus"
+                    class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold cursor-pointer">✕</button>
+                </div>
+                <div id="dropdown-tek-new-type-select" class="hidden absolute z-30 left-0 right-0 mt-1.5 bg-white rounded-2xl shadow-xl border border-slate-200 max-h-56 overflow-y-auto py-1"></div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nomor Rak Baru *</label>
+                <input type="text" id="tek-new-nomor" required placeholder="Contoh: 029 / 050"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm font-bold uppercase" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Spesifikasi / Catatan Pembuatan</label>
+              <input type="text" id="tek-new-spec" placeholder="Contoh: Rangka pipa baru + 4 roda swivel + plastik cover"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm" />
+            </div>
+
+            <button type="submit"
+              class="w-full py-3.5 px-5 rounded-xl bg-[#FF2A00] hover:bg-red-700 text-white font-bold text-sm shadow-lg shadow-red-600/20 flex items-center justify-center gap-2 transition-all cursor-pointer">
+              <i data-lucide="package-plus" class="w-4 h-4"></i>
+              <span>Simpan Rak Baru & Generate ID QR</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: RECORD PEMBUATAN RAK/TROLLEY BARU & CETAK QR CODE  -->
+      <!-- ========================================================= -->
+      <section id="tab-racks" class="tab-section hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/70 shadow-xs h-fit">
+            <div class="flex items-center gap-2.5 mb-4 pb-3 border-b border-slate-100">
+              <div class="w-9 h-9 rounded-xl bg-rose-50 text-[#FF2A00] flex items-center justify-center">
+                <i data-lucide="package-plus" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">Record Rak / Trolley Baru</h3>
+                <p class="text-xs text-slate-500">Catat unit baru & generate QR identitas</p>
+              </div>
+            </div>
+
+            <form id="new-rack-form" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Tanggal Pembuatan *</label>
+                <input type="date" id="rack-tgl-buat" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold outline-none focus:ring-2 focus:ring-blue-600" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Kategori Unit *</label>
+                <select id="rack-kategori"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold outline-none focus:ring-2 focus:ring-blue-600">
+                  <option value="RAK PACKAGING">RAK PACKAGING</option>
+                  <option value="TROLLEY">TROLLEY</option>
+                  <option value="DAISHA">DAISHA</option>
+                  <option value="PALLET BESI">PALLET BESI</option>
+                </select>
+              </div>
+
+              <!-- Searchable Type Packaging (Admin Record Rak Baru) -->
+              <div class="relative pkg-search-wrapper">
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Type Packaging / Part *</label>
+                <div class="relative">
+                  <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                  <input type="text" id="rack-type-pkg" autocomplete="off" required placeholder="Ketik cari tipe..."
+                    onfocus="openPkgDropdown('rack-type-pkg', false)"
+                    oninput="filterPkgDropdown('rack-type-pkg', false)"
+                    class="w-full pl-9 pr-8 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold uppercase outline-none focus:ring-2 focus:ring-blue-600" />
+                  <button type="button" onclick="clearPkgInput('rack-type-pkg', false)" title="Hapus"
+                    class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold cursor-pointer">✕</button>
+                </div>
+                <div id="dropdown-rack-type-pkg" class="hidden absolute z-30 left-0 right-0 mt-1.5 bg-white rounded-2xl shadow-xl border border-slate-200 max-h-56 overflow-y-auto py-1"></div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nomor Rak / Unit *</label>
+                <input type="text" id="rack-nomor" required placeholder="Misal: 028 / 049"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold uppercase outline-none focus:ring-2 focus:ring-blue-600" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Spesifikasi / Keterangan</label>
+                <input type="text" id="rack-spec" placeholder="Misal: Pipa besi 28mm + Roda 4 inch"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
+              </div>
+
+              <button type="submit"
+                class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-blue-800 text-white font-bold text-xs shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer">
+                <i data-lucide="qr-code" class="w-4 h-4 text-sky-400"></i>
+                <span>Simpan Rak Baru & Buat QR</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200/70 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">Daftar Rak / Trolley Terdaftar & Cetak QR</h3>
+                <p class="text-xs text-slate-500">Centang rak yang ingin dicetak stiker QR-nya untuk ditempel di fisik rak</p>
+              </div>
+              <button type="button" onclick="printSelectedQrLabels()"
+                class="px-4 py-2.5 rounded-xl bg-[#FF2A00] hover:bg-red-700 text-white text-xs font-extrabold flex items-center gap-2 shadow-sm cursor-pointer">
+                <i data-lucide="printer" class="w-4 h-4"></i> Cetak Label QR Terpilih
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 uppercase">
+                    <th class="py-2.5 px-3 w-8 text-center">
+                      <input type="checkbox" id="select-all-racks" onchange="toggleSelectAllRacks(this.checked)" class="rounded" />
+                    </th>
+                    <th class="py-2.5 px-3">Kode Aset QR</th>
+                    <th class="py-2.5 px-3">Tgl Buat</th>
+                    <th class="py-2.5 px-3">Type Packaging</th>
+                    <th class="py-2.5 px-3 text-center">No. Rak</th>
+                    <th class="py-2.5 px-3">Spesifikasi</th>
+                    <th class="py-2.5 px-3 text-right">QR / Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="racks-table-body" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="qr-print-sheet" class="hidden">
+          <div id="qr-stickers-grid" class="grid grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 4: LOG AKTIVITAS, CETAK, EXPORT, EMAIL PDF & WA       -->
+      <!-- ========================================================= -->
+      <section id="tab-logs" class="tab-section hidden space-y-5">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/70 shadow-xs space-y-4 no-print">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Bulan Laporan</label>
+              <input type="month" id="filter-month" onchange="renderLogsTable()"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold text-slate-800 outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Filter Type Packaging</label>
+              <select id="filter-packaging" onchange="renderLogsTable()"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-blue-600">
+                <option value="">Semua Type Packaging</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Cari Nomor Rak / Ket.</label>
+              <input type="text" id="filter-search" oninput="renderLogsTable()" placeholder="Ketik kata kunci..."
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="printMaintenanceForm()"
+              class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-2 transition-all cursor-pointer">
+              <i data-lucide="printer" class="w-4 h-4"></i> Cetak Form (Print)
+            </button>
+
+            <button type="button" onclick="exportToExcelCSV()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-2 transition-all cursor-pointer">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export Excel (.xls)
+            </button>
+
+            <button type="button" onclick="openEmailPdfModal()"
+              class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold flex items-center gap-2 transition-all cursor-pointer">
+              <i data-lucide="mail" class="w-4 h-4"></i> Generate & Email PDF
+            </button>
+
+            <button type="button" onclick="openWhatsAppShareModal()"
+              class="px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 text-xs font-extrabold flex items-center gap-2 transition-all cursor-pointer">
+              <i data-lucide="message-circle" class="w-4 h-4"></i> Kirim Report ke WA
+            </button>
+          </div>
+        </div>
+
+        <div id="print-area" class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/70 shadow-xs overflow-x-auto">
+          <div class="mb-4 border-b-2 border-slate-900 pb-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <svg viewBox="0 0 120 100" class="w-11 h-9 shrink-0">
+                <polygon points="8,27 34,17 34,83 8,73 18,50" fill="#FF2A00"/>
+                <polygon points="38,15 57,8 57,92 38,85" fill="#FF2A00"/>
+                <polygon points="63,8 82,15 82,85 63,92" fill="#FF2A00"/>
+                <polygon points="86,17 112,27 102,50 112,73 86,83" fill="#FF2A00"/>
+              </svg>
+              <div>
+                <p class="text-[10px] font-extrabold italic tracking-wide text-slate-800 uppercase">P.T. KYORAKU BLOWMOLDING INDONESIA</p>
+                <h2 class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight uppercase">DAILY ACTIVITY MAINTENANCE PACKAGING</h2>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-bold text-slate-600">Bulan : </span>
+              <span id="print-period-label" class="text-sm font-extrabold text-slate-900 uppercase underline decoration-dotted">-</span>
+            </div>
+          </div>
+
+          <table class="form-matrix w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100 text-slate-800 font-bold text-center">
+                <th rowspan="2" class="border border-slate-300 px-2 py-2 w-9">NO</th>
+                <th rowspan="2" class="border border-slate-300 px-2.5 py-2 whitespace-nowrap">Hari / Tanggal</th>
+                <th rowspan="2" class="border border-slate-300 px-2.5 py-2 whitespace-nowrap">TYPE PACKAGING</th>
+                <th rowspan="2" class="border border-slate-300 px-2 py-2 whitespace-nowrap">NOMOR RAK</th>
+                <th id="matrix-item-colspan" colspan="9" class="border border-slate-300 px-2 py-1.5 uppercase tracking-wider bg-slate-200/70">ITEM MAINTENANCE</th>
+                <th rowspan="2" class="border border-slate-300 px-2.5 py-2">KET.</th>
+                <th rowspan="2" class="border border-slate-300 px-2 py-2 no-print">AKSI</th>
+              </tr>
+              <tr id="matrix-item-headers" class="bg-slate-50 text-[10px] font-extrabold text-slate-700 text-center uppercase"></tr>
+            </thead>
+            <tbody id="logs-table-body" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 5: MASTER ITEM, TYPE PACKAGING & USER                 -->
+      <!-- ========================================================= -->
+      <section id="tab-master" class="tab-section hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/70 shadow-xs">
+            <div class="mb-4">
+              <h3 class="text-base font-extrabold text-slate-900">Master Item Maintenance</h3>
+              <p class="text-xs text-slate-500">9 item standar + item tambahan kustom</p>
+            </div>
+
+            <form id="add-item-form" class="flex gap-2 mb-4">
+              <input type="text" id="new-item-name" required placeholder="Nama item baru (misal: ENGSEL / STIKER)"
+                class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold uppercase outline-none focus:ring-2 focus:ring-blue-600" />
+              <button type="submit"
+                class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="plus" class="w-4 h-4"></i> Tambah
+              </button>
+            </form>
+
+            <div id="master-items-list" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/70 shadow-xs">
+            <div class="mb-4">
+              <h3 class="text-base font-extrabold text-slate-900">Master Type Packaging</h3>
+              <p class="text-xs text-slate-500">Daftar part/rak untuk pencarian cepat & pilihan buat rak baru</p>
+            </div>
+
+            <form id="add-pkg-form" class="flex gap-2 mb-4">
+              <input type="text" id="new-pkg-name" required placeholder="Nama Type Packaging (misal: 3MOA)"
+                class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold uppercase outline-none focus:ring-2 focus:ring-blue-600" />
+              <button type="submit"
+                class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="plus" class="w-4 h-4"></i> Tambah
+              </button>
+            </form>
+
+            <div id="master-pkg-list" class="flex flex-wrap gap-2 max-h-80 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <div id="admin-users-card" class="bg-white rounded-2xl p-6 border border-slate-200/70 shadow-xs">
+          <div class="mb-4">
+            <h3 class="text-base font-extrabold text-slate-900">Manajemen Pengguna (Admin & Teknisi)</h3>
+            <p class="text-xs text-slate-500">Akun <b>Admin</b> wajib memakai password. Akun <b>Teknisi</b> masuk langsung tanpa password.</p>
+          </div>
+
+          <form id="add-user-form" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 mb-5">
+            <input type="text" id="new-user-nama" required placeholder="Nama Lengkap"
+              class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
+            <select id="new-user-role" onchange="toggleNewUserPassField()"
+              class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold outline-none focus:ring-2 focus:ring-blue-600">
+              <option value="Teknisi">Teknisi (Tanpa Password)</option>
+              <option value="Admin">Admin (Pakai Password)</option>
+            </select>
+            <input type="text" id="new-user-username" placeholder="Username (Khusus Admin)" disabled
+              class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-sm outline-none disabled:opacity-50" />
+            <input type="text" id="new-user-password" placeholder="Password (Khusus Admin)" disabled
+              class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-sm outline-none disabled:opacity-50" />
+            <button type="submit"
+              class="py-2.5 px-4 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+              <i data-lucide="user-plus" class="w-4 h-4"></i> Simpan User
+            </button>
+          </form>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 uppercase">
+                  <th class="py-2.5 px-3">Nama Lengkap</th>
+                  <th class="py-2.5 px-3">Role</th>
+                  <th class="py-2.5 px-3">Kredensial Login</th>
+                  <th class="py-2.5 px-3 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="users-table-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer Internal System -->
+      <footer class="mt-10 pt-5 pb-4 text-center text-xs font-semibold text-slate-500 border-t border-slate-200/70 no-print">
+        © 2026 - Internal System Administrasi Logistic KBI | Developed by Mas_Arie [WA:0812-2119-0018]
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: KAMERA SCAN QR RAK                                             -->
+  <!-- ===================================================================== -->
+  <div id="modal-qr-scanner" class="fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-sky-400 flex items-center justify-center">
+            <i data-lucide="scan-line" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Scan QR Code Rak</h3>
+            <p class="text-xs text-slate-500">Arahkan kamera ke stiker QR yang tertempel di rak</p>
+          </div>
+        </div>
+        <button onclick="closeQrScannerModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="qr-reader-container" class="w-full overflow-hidden rounded-2xl bg-slate-950 border border-slate-200 min-h-[260px]"></div>
+
+      <p class="text-[11px] text-center text-slate-500">
+        Setelah QR terbaca, form repair otomatis terisi <b>Type Packaging</b> & <b>Nomor Rak</b>.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: PREVIEW STIKER QR TUNGGAL                                      -->
+  <!-- ===================================================================== -->
+  <div id="modal-qr-preview" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-xs w-full p-6 shadow-2xl border border-slate-200 text-center space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-extrabold uppercase text-slate-400">Preview Label QR Rak</span>
+        <button onclick="closeModal('modal-qr-preview')" class="p-1 text-slate-400 hover:text-slate-700 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Kartu Stiker Siap Tempel -->
+      <div id="single-sticker-card" class="border-2 border-slate-900 rounded-2xl p-4 bg-white mx-auto">
+        <div class="flex items-center justify-center gap-2 border-b border-slate-300 pb-2 mb-3">
+          <svg viewBox="0 0 120 100" class="w-7 h-6">
+            <polygon points="8,27 34,17 34,83 8,73 18,50" fill="#FF2A00"/>
+            <polygon points="38,15 57,8 57,92 38,85" fill="#FF2A00"/>
+            <polygon points="63,8 82,15 82,85 63,92" fill="#FF2A00"/>
+            <polygon points="86,17 112,27 102,50 112,73 86,83" fill="#FF2A00"/>
+          </svg>
+          <span class="text-[10px] font-extrabold tracking-wider text-slate-900 uppercase">PT. KBI PACKAGING</span>
+        </div>
+        <div id="single-qr-canvas" class="flex justify-center my-2"></div>
+        <p id="single-qr-type" class="text-lg font-extrabold text-slate-900 mt-2 leading-none">-</p>
+        <p id="single-qr-nomor" class="text-sm font-bold text-[#FF2A00] mt-1">NO. RAK: -</p>
+        <p id="single-qr-code-text" class="text-[9px] font-mono text-slate-400 mt-1">-</p>
+      </div>
+
+      <button type="button" onclick="printSingleSticker()"
+        class="w-full py-3 rounded-xl bg-slate-900 hover:bg-blue-800 text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
+        <i data-lucide="printer" class="w-4 h-4"></i> Cetak Label QR Ini
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: EMAIL PDF REPORT & LINK PDF -->
+  <div id="modal-email-pdf" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+            <i data-lucide="file-text" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Generate & Email PDF Report</h3>
+            <p class="text-xs text-slate-500">Kirim lampiran PDF ke email & buat link untuk WA</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-email-pdf')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="email-pdf-form" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Periode Laporan</label>
+          <input type="text" id="pdf-period-display" readonly
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-bold text-slate-700" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Email Tujuan (Pisahkan koma jika lebih dari 1) *</label>
+          <input type="email" id="pdf-recipient-email" required placeholder="leader.logistic@ptkbi.co.id"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan Email</label>
+          <textarea id="pdf-email-note" rows="2" placeholder="Berikut terlampir laporan Daily Activity Maintenance Packaging..."
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm"></textarea>
+        </div>
+
+        <button type="submit"
+          class="w-full py-3 px-4 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
+          <i data-lucide="send" class="w-4 h-4"></i> Proses PDF & Kirim Email
+        </button>
+      </form>
+
+      <div id="pdf-result-box" class="hidden pt-3 border-t border-slate-200 space-y-2.5">
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs">
+          <p class="font-bold">PDF Berhasil Dibuat & Dikirim ke Email!</p>
+          <a id="pdf-drive-link" href="#" target="_blank" class="underline font-semibold break-all mt-1 inline-block text-blue-700">Buka File PDF</a>
+        </div>
+        <button type="button" onclick="forwardGeneratedPdfToWA()"
+          class="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="share-2" class="w-4 h-4"></i> Teruskan Link PDF & Rekap ke WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: KIRIM REPORT KE WHATSAPP -->
+  <div id="modal-wa-share" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Kirim Report ke WhatsApp</h3>
+            <p class="text-xs text-slate-500">Format rekap otomatis + tautan dokumen PDF</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-wa-share')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WA Tujuan (Opsional, kosongkan untuk pilih kontak/grup)</label>
+          <input type="tel" id="wa-target-phone" placeholder="Contoh: 6281234567890"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Preview Pesan Laporan</label>
+          <textarea id="wa-message-preview" rows="7"
+            class="w-full p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs font-mono text-slate-800 outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="generatePdfFirstThenWA()"
+            class="py-2.5 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="file-up" class="w-4 h-4"></i> Sertakan Link PDF
+          </button>
+          <button type="button" onclick="sendToWhatsAppNow()"
+            class="py-2.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="send" class="w-4 h-4"></i> Buka WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: QUICK ADD ITEM MAINTENANCE -->
+  <div id="modal-quick-item" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900">Tambah Item Maintenance</h3>
+        <button onclick="closeModal('modal-quick-item')" class="p-1 text-slate-400 hover:text-slate-600 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="quick-add-item-form" class="space-y-3">
+        <input type="text" id="quick-item-input" required placeholder="Nama Item (misal: HANDLE / KUNCI)"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold uppercase outline-none focus:ring-2 focus:ring-blue-600" />
+        <button type="submit"
+          class="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer">
+          Simpan & Gunakan Item
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // SAKLAR DEPLOYMENT PRODUKSI (GITHUB PAGES + GOOGLE APPS SCRIPT API)
+    // 1. Pastikan IS_PREVIEW = false
+    // 2. Tempel URL Web App (/exec) dari Google Apps Script ke variabel GAS_URL
+    // =========================================================================
+    const IS_PREVIEW = false;
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbySBE0MVoow_u0MIaKcq9UwJnFyGGDIqD4P3yLqUIUw890EgYCEMsNX0w5sMMQV9Kbd-A/exec";
+
+    const DEFAULT_ITEMS = [
+      'WELDING', 'CAT', 'PLASTIK COVER', 'RODA',
+      'IMPRA BOARD', 'TOWING', 'CLEANING', 'PARTISI', 'OTHER'
+    ];
+
+    const DEFAULT_PACKAGING_TYPES = [
+      '3MOA', 'RAK BESI WIP', 'TROLI MOLDING', 'RAK PIPA WIP',
+      'D26A', '560B', 'DAISHA WIP', 'D40L', 'Y415', 'D14N', '25J', '22MY'
+    ];
+
+    const KBI_SVG_INLINE = `
+      <svg viewBox="0 0 120 100" style="width:24px;height:20px;display:inline-block;vertical-align:middle;">
+        <polygon points="8,27 34,17 34,83 8,73 18,50" fill="#FF2A00"/>
+        <polygon points="38,15 57,8 57,92 38,85" fill="#FF2A00"/>
+        <polygon points="63,8 82,15 82,85 63,92" fill="#FF2A00"/>
+        <polygon points="86,17 112,27 102,50 112,73 86,83" fill="#FF2A00"/>
+      </svg>
+    `;
+
+    let currentUser = null;
+    let html5QrScanner = null;
+    let publicPieChartInstance = null;
+
+    let state = {
+      items: [...DEFAULT_ITEMS],
+      packagingTypes: [...DEFAULT_PACKAGING_TYPES],
+      logs: [],
+      racks: [],
+      users: [],
+      selectedFormItems: new Set(),
+      selectedRackIds: new Set(),
+      lastGeneratedPdfUrl: ''
+    };
+
+    const todayObj = new Date();
+    const todayStr = todayObj.toISOString().slice(0, 10);
+    const currentMonthStr = todayStr.slice(0, 7);
+    const firstDayOfMonthStr = `${currentMonthStr}-01`;
+
+    // =========================================================================
+    // INISIALISASI & PWA
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons();
+      initServiceWorker();
+
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+
+      setVal('pub-start-date', firstDayOfMonthStr);
+      setVal('pub-end-date', todayStr);
+      setVal('inp-tanggal', todayStr);
+      setVal('tek-new-tgl', todayStr);
+      setVal('rack-tgl-buat', todayStr);
+      setVal('dash-month-filter', currentMonthStr);
+      setVal('filter-month', currentMonthStr);
+
+      if (IS_PREVIEW) {
+        const pubBadge = document.getElementById('preview-badge-public');
+        const loginBadge = document.getElementById('preview-badge-login');
+        const demoBox = document.getElementById('demo-login-box');
+        const headerPill = document.getElementById('preview-pill-header');
+        if (pubBadge) pubBadge.classList.remove('hidden');
+        if (loginBadge) loginBadge.classList.remove('hidden');
+        if (demoBox) demoBox.classList.remove('hidden');
+        if (headerPill) headerPill.classList.remove('hidden');
+        renderPublicDashboard();
+      } else {
+        renderPublicDashboard();
+        await syncDataFromServer(true);
+      }
+    });
+
+    function populateTeknisiLoginList() {
+      const dl = document.getElementById('teknisi-datalist');
+      if (!dl) return;
+      const teks = state.users.filter(u => u.role === 'Teknisi').map(u => u.nama);
+      dl.innerHTML = teks.map(n => `<option value="${n}">`).join('');
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      ['btn-install-pwa-public', 'btn-install-pwa-sidebar'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.classList.remove('hidden'); el.classList.add('flex'); }
+      });
+    });
+
+    async function installPWA() {
+      if (!deferredPrompt) {
+        showToast('Gunakan menu browser "Add to Home Screen / Install App".', 'info');
+        return;
+      }
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    }
+
+    function initServiceWorker() {
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        const swCode = `
+          self.addEventListener('install', (e) => self.skipWaiting());
+          self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
+          self.addEventListener('fetch', (e) => {
+            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+          });
+        `;
+        const blob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+      }
+    }
+
+    // =========================================================================
+    // UI HELPERS & SYNC SERVER
+    // =========================================================================
+    function showLoader(text = 'Memproses data...') {
+      const textEl = document.getElementById('loader-text');
+      const el = document.getElementById('global-loader');
+      if (textEl) textEl.textContent = text;
+      if (el) { el.classList.remove('hidden'); el.classList.add('flex'); }
+    }
+
+    function hideLoader() {
+      const el = document.getElementById('global-loader');
+      if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const colors = {
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        error: 'bg-rose-600 text-white border-rose-500',
+        info: 'bg-slate-900 text-white border-slate-700'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl border text-xs font-bold flex items-center gap-2 transition-all ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    async function syncDataFromServer(silent = false) {
+      if (IS_PREVIEW) {
+        renderPublicDashboard();
+        if (currentUser) refreshAllUI();
+        return;
+      }
+
+      try {
+        if (!silent) showLoader('Menyinkronkan data Google Sheets...');
+        const res = await runGAS('getInitialData');
+        if (!silent) hideLoader();
+
+        if (res && res.success) {
+          state.items = res.items && res.items.length ? res.items : [...DEFAULT_ITEMS];
+          state.packagingTypes = res.packagingTypes && res.packagingTypes.length ? res.packagingTypes : [...DEFAULT_PACKAGING_TYPES];
+          state.racks = res.racks || [];
+          state.logs = res.logs || [];
+          state.users = res.users || [];
+
+          populateTeknisiLoginList();
+          renderPublicDashboard();
+          if (currentUser) refreshAllUI();
+          if (!silent) showToast('Data berhasil disinkronkan!', 'success');
+        } else if (!silent) {
+          showToast(res?.message || 'Gagal mengambil data dari server.', 'error');
+        }
+      } catch (err) {
+        if (!silent) hideLoader();
+        showToast(err.message, 'error');
+      }
+    }
+
+    async function runGAS(funcName, payload = {}) {
+      if (!GAS_URL || GAS_URL.includes('PASTE_DEPLOYMENT_ID')) {
+        throw new Error('GAS_URL belum diisi! Masukkan URL Web App (/exec) dari Google Apps Script di bagian atas script.');
+      }
+      const response = await fetch(GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: funcName, payload })
+      });
+      if (!response.ok) {
+        throw new Error('HTTP Error ' + response.status + ' saat menghubungi server.');
+      }
+      return await response.json();
+    }
+
+    // =========================================================================
+    // PUBLIC DASHBOARD (START - END DATE, PIE CHART, INTERAKTIF DRAWER)
+    // =========================================================================
+    function togglePublicCardDetail(type) {
+      const id = type === 'repair' ? 'pub-repair-detail-drawer' : 'pub-new-detail-drawer';
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function renderPublicDashboard() {
+      const startInput = document.getElementById('pub-start-date');
+      const endInput = document.getElementById('pub-end-date');
+      const startDate = (startInput && startInput.value) ? startInput.value : firstDayOfMonthStr;
+      const endDate = (endInput && endInput.value) ? endInput.value : todayStr;
+
+      // Hitung periode pembanding sebelumnya dengan durasi hari yang sama
+      const dStart = new Date(startDate + 'T00:00:00');
+      const dEnd = new Date(endDate + 'T00:00:00');
+      const diffDays = Math.max(1, Math.round((dEnd - dStart) / 86400000) + 1);
+      const prevEnd = new Date(dStart.getTime() - 86400000);
+      const prevStart = new Date(prevEnd.getTime() - (diffDays - 1) * 86400000);
+      const prevStartStr = prevStart.toISOString().slice(0, 10);
+      const prevEndStr = prevEnd.toISOString().slice(0, 10);
+
+      const subEl = document.getElementById('pub-compare-subtitle');
+      if (subEl) subEl.textContent = `Dibandingkan dengan periode ${prevStartStr} s/d ${prevEndStr} (${diffDays} hari)`;
+
+      const inRange = (dStr, s, e) => dStr && dStr >= s && dStr <= e;
+      const isNewRecord = (l) => (l.checkedItems || []).includes('NEW_RACK') || (l.keterangan || '').startsWith('[NEW');
+
+      const curLogs = state.logs.filter(l => inRange(l.tanggal, startDate, endDate));
+      const prevLogs = state.logs.filter(l => inRange(l.tanggal, prevStartStr, prevEndStr));
+
+      const curRepairs = curLogs.filter(l => !isNewRecord(l));
+      const prevRepairs = prevLogs.filter(l => !isNewRecord(l));
+
+      const curNews = curLogs.filter(l => isNewRecord(l));
+      const prevNews = prevLogs.filter(l => isNewRecord(l));
+
+      // Update KPI Angka
+      document.getElementById('pub-kpi-repair').textContent = curRepairs.length;
+      document.getElementById('pub-kpi-new').textContent = curNews.length;
+
+      // Helper Trend Badge
+      const renderTrendHtml = (cur, prev, invertGood = false) => {
+        const diff = cur - prev;
+        if (diff === 0) {
+          return `<span class="text-slate-500">Sama dengan periode lalu (${prev} unit)</span>`;
+        }
+        const isUp = diff > 0;
+        const pct = prev > 0 ? Math.round((Math.abs(diff) / prev) * 100) : 100;
+        const colorCls = isUp
+          ? (invertGood ? 'text-emerald-600' : 'text-rose-600')
+          : (invertGood ? 'text-amber-600' : 'text-emerald-600');
+        const arrow = isUp ? '▲ Naik' : '▼ Turun';
+        return `<span class="${colorCls}">${arrow} ${Math.abs(diff)} unit (${pct}%)</span><span class="text-slate-400">Periode lalu: ${prev}</span>`;
+      };
+
+      document.getElementById('pub-kpi-repair-trend').innerHTML = renderTrendHtml(curRepairs.length, prevRepairs.length, false);
+      document.getElementById('pub-kpi-new-trend').innerHTML = renderTrendHtml(curNews.length, prevNews.length, true);
+
+      // Breakdown per Type Packaging untuk Drawer Klik Detail
+      const countByType = (arr) => {
+        const map = {};
+        arr.forEach(item => {
+          const t = item.typePackaging || 'LAINNYA';
+          map[t] = (map[t] || 0) + 1;
+        });
+        return Object.entries(map).sort((a, b) => b[1] - a[1]);
+      };
+
+      const repairByType = countByType(curRepairs);
+      const newByType = countByType(curNews);
+
+      const renderDrawerList = (entries, emptyMsg, badgeCls) => {
+        if (!entries.length) {
+          return `<p class="col-span-2 text-xs text-slate-400 italic">${emptyMsg}</p>`;
+        }
+        return entries.map(([type, count]) => `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/70">
+            <span class="text-xs font-extrabold text-slate-800 truncate">${type}</span>
+            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold ${badgeCls}">${count}</span>
+          </div>
+        `).join('');
+      };
+
+      document.getElementById('pub-repair-detail-list').innerHTML = renderDrawerList(repairByType, 'Tidak ada unit repair pada periode ini.', 'bg-blue-100 text-blue-800');
+      document.getElementById('pub-new-detail-list').innerHTML = renderDrawerList(newByType, 'Tidak ada rak baru pada periode ini.', 'bg-rose-100 text-[#FF2A00]');
+
+      // Render PIE Chart Rak yang di-Repair
+      document.getElementById('pub-pie-badge').textContent = `${repairByType.length} Tipe`;
+      const pieCanvas = document.getElementById('pub-repair-pie-chart');
+      const pieEmpty = document.getElementById('pub-pie-empty');
+
+      if (publicPieChartInstance) {
+        publicPieChartInstance.destroy();
+        publicPieChartInstance = null;
+      }
+
+      if (!repairByType.length) {
+        pieCanvas.classList.add('hidden');
+        pieEmpty.classList.remove('hidden');
+        document.getElementById('pub-pie-trend-note').textContent = 'Belum ada data perbandingan tipe rak.';
+      } else {
+        pieCanvas.classList.remove('hidden');
+        pieEmpty.classList.add('hidden');
+        const palette = ['#2563EB', '#FF2A00', '#10B981', '#F59E0B', '#8B5CF6', '#06B6D4', '#EC4899', '#64748B'];
+        publicPieChartInstance = new Chart(pieCanvas, {
+          type: 'pie',
+          data: {
+            labels: repairByType.map(e => e[0]),
+            datasets: [{
+              data: repairByType.map(e => e[1]),
+              backgroundColor: repairByType.map((_, i) => palette[i % palette.length]),
+              borderWidth: 2,
+              borderColor: '#FFFFFF'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'right',
+                labels: { font: { family: 'Plus Jakarta Sans', weight: 'bold', size: 11 }, boxWidth: 12 }
+              }
+            }
+          }
+        });
+        const topType = repairByType[0];
+        document.getElementById('pub-pie-trend-note').innerHTML =
+          `Tipe paling sering di-repair: <b class="text-slate-900">${topType[0]}</b> (${topType[1]} unit)`;
+      }
+
+      // Render Grafik Kerusakan (Item Maintenance) + Naik/Turun
+      const curDamageMap = {};
+      const prevDamageMap = {};
+      state.items.forEach(it => { curDamageMap[it] = 0; prevDamageMap[it] = 0; });
+
+      let totalDamageCur = 0;
+      let totalDamagePrev = 0;
+
+      curRepairs.forEach(l => {
+        (l.checkedItems || []).forEach(it => {
+          if (it !== 'NEW_RACK') {
+            curDamageMap[it] = (curDamageMap[it] || 0) + 1;
+            totalDamageCur++;
+          }
+        });
+      });
+
+      prevRepairs.forEach(l => {
+        (l.checkedItems || []).forEach(it => {
+          if (it !== 'NEW_RACK') {
+            prevDamageMap[it] = (prevDamageMap[it] || 0) + 1;
+            totalDamagePrev++;
+          }
+        });
+      });
+
+      document.getElementById('pub-damage-badge').textContent = `${totalDamageCur} Total`;
+      const damageEntries = Object.entries(curDamageMap).sort((a, b) => b[1] - a[1]);
+      const maxDmg = Math.max(1, ...damageEntries.map(e => e[1]));
+      const barsEl = document.getElementById('pub-damage-bars');
+
+      barsEl.innerHTML = damageEntries.map(([itemName, count]) => {
+        const prevCount = prevDamageMap[itemName] || 0;
+        const diff = count - prevCount;
+        const pct = Math.round((count / maxDmg) * 100);
+        let diffBadge = `<span class="text-slate-400">0</span>`;
+        if (diff > 0) diffBadge = `<span class="text-rose-600 font-extrabold">▲ +${diff}</span>`;
+        if (diff < 0) diffBadge = `<span class="text-emerald-600 font-extrabold">▼ ${diff}</span>`;
+
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-bold text-slate-700">${itemName}</span>
+              <div class="flex items-center gap-2">
+                ${diffBadge}
+                <span class="font-extrabold text-slate-900 bg-slate-100 px-2 py-0.5 rounded-md">${count}</span>
+              </div>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-[#FF2A00] rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const dmgDiff = totalDamageCur - totalDamagePrev;
+      document.getElementById('pub-damage-trend-note').innerHTML = dmgDiff === 0
+        ? `Total item kerusakan sama dengan periode lalu (${totalDamagePrev} item)`
+        : (dmgDiff > 0
+          ? `<span class="text-rose-600 font-bold">▲ Total item kerusakan naik ${dmgDiff} item</span> dibanding periode lalu (${totalDamagePrev})`
+          : `<span class="text-emerald-600 font-bold">▼ Total item kerusakan turun ${Math.abs(dmgDiff)} item</span> dibanding periode lalu (${totalDamagePrev})`);
+    }
+
+    // =========================================================================
+    // MODAL LOGIN & AUTENTIKASI
+    // =========================================================================
+    function openLoginModal() {
+      const modal = document.getElementById('login-screen');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById('login-screen');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchLoginRole(role) {
+      const btnTek = document.getElementById('tab-btn-teknisi');
+      const btnAdm = document.getElementById('tab-btn-admin');
+      const formTek = document.getElementById('login-form-teknisi');
+      const formAdm = document.getElementById('login-form-admin');
+
+      if (role === 'Teknisi') {
+        btnTek.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+        btnTek.classList.remove('text-slate-500');
+        btnAdm.classList.remove('bg-white', 'text-slate-900', 'shadow-xs');
+        btnAdm.classList.add('text-slate-500');
+        formTek.classList.remove('hidden');
+        formAdm.classList.add('hidden');
+      } else {
+        btnAdm.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+        btnAdm.classList.remove('text-slate-500');
+        btnTek.classList.remove('bg-white', 'text-slate-900', 'shadow-xs');
+        btnTek.classList.add('text-slate-500');
+        formAdm.classList.remove('hidden');
+        formTek.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('login-form-teknisi').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nama = document.getElementById('login-teknisi-name').value.trim();
+      if (!nama) return;
+
+      if (IS_PREVIEW) {
+        enterApp({ id: 'TEK-DEMO', username: '', nama, role: 'Teknisi' });
+        return;
+      }
+
+      try {
+        showLoader('Masuk sebagai Teknisi...');
+        const res = await runGAS('loginTeknisiNoPass', { nama });
+        hideLoader();
+        if (res && res.success) {
+          enterApp(res.user);
+        } else {
+          showToast(res?.message || 'Gagal login Teknisi.', 'error');
+        }
+      } catch (err) {
+        hideLoader();
+        showToast(err.message, 'error');
+      }
+    });
+
+    document.getElementById('login-form-admin').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('login-admin-username').value.trim();
+      const password = document.getElementById('login-admin-password').value.trim();
+
+      if (IS_PREVIEW) {
+        if (username.toLowerCase() === 'admin' && password === '123') {
+          enterApp({ id: 'USR-ADMIN', username: 'admin', nama: 'Leader Logistic', role: 'Admin' });
+        } else {
+          showToast('Demo Admin: username "admin", password "123"', 'error');
+        }
+        return;
+      }
+
+      try {
+        showLoader('Memverifikasi Admin...');
+        const res = await runGAS('loginAdmin', { username, password });
+        hideLoader();
+        if (res && res.success) {
+          enterApp(res.user);
+        } else {
+          showToast(res?.message || 'Username atau password Admin salah.', 'error');
+        }
+      } catch (err) {
+        hideLoader();
+        showToast(err.message, 'error');
+      }
+    });
+
+    function quickDemoLogin(role) {
+      if (role === 'Teknisi') {
+        enterApp({ id: 'TEK-DEMO', username: '', nama: 'Teknisi Demo', role: 'Teknisi' });
+      } else {
+        enterApp({ id: 'USR-ADMIN', username: 'admin', nama: 'Leader Logistic', role: 'Admin' });
+      }
+    }
+
+    async function enterApp(user) {
+      currentUser = user;
+      closeLoginModal();
+      document.getElementById('public-landing-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+
+      document.getElementById('sidebar-user-name').textContent = user.nama;
+      document.getElementById('sidebar-user-role').textContent = user.role;
+
+      const isAdmin = user.role === 'Admin';
+      ['nav-dashboard-desktop', 'nav-dashboard-mobile', 'nav-racks-desktop', 'nav-racks-mobile', 'nav-master-desktop', 'nav-master-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          if (isAdmin) el.classList.remove('hidden');
+          else el.classList.add('hidden');
+        }
+      });
+
+      if (!IS_PREVIEW) {
+        await syncDataFromServer(true);
+      }
+
+      if (isAdmin) {
+        switchTab('dashboard');
+      } else {
+        switchTab('input');
+      }
+      showToast(`Selamat datang, ${user.nama} (${user.role})!`, 'success');
+    }
+
+    function logout() {
+      currentUser = null;
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('public-landing-screen').classList.remove('hidden');
+      document.getElementById('login-admin-password').value = '';
+      renderPublicDashboard();
+    }
+
+    // =========================================================================
+    // NAVIGASI TAB INTERNAL
+    // =========================================================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+      const activeSection = document.getElementById(`tab-${tabName}`);
+      if (activeSection) activeSection.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('bg-blue-600', 'text-white', 'shadow-md');
+          btn.classList.remove('text-slate-300', 'hover:bg-slate-800');
+        } else {
+          btn.classList.remove('bg-blue-600', 'text-white', 'shadow-md');
+          btn.classList.add('text-slate-300', 'hover:bg-slate-800');
+        }
+      });
+
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('bg-blue-600', 'text-white');
+          btn.classList.remove('text-slate-400');
+        } else {
+          btn.classList.remove('bg-blue-600', 'text-white');
+          btn.classList.add('text-slate-400');
+        }
+      });
+
+      const titles = {
+        dashboard: 'Dashboard Maintenance',
+        input: 'Input Daily Activity (Repair / New)',
+        racks: 'Record Rak Baru & Label QR',
+        logs: 'Log & Laporan Bulanan',
+        master: 'Master Item & Pengguna'
+      };
+      document.getElementById('page-title').textContent = titles[tabName] || 'Maintenance Packaging';
+      refreshAllUI();
+    }
+
+    function refreshAllUI() {
+      renderChecklistGrid();
+      renderPackagingDatalist();
+      renderDashboard();
+      renderRacksTable();
+      renderLogsTable();
+      renderMasterData();
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // SEARCHABLE DROPDOWN TYPE PACKAGING
+    // =========================================================================
+    function getUniquePackagingList() {
+      return Array.from(new Set([
+        ...state.packagingTypes,
+        ...state.logs.map(l => l.typePackaging)
+      ])).filter(Boolean).sort();
+    }
+
+    function openPkgDropdown(inputId, strictMasterOnly) {
+      document.querySelectorAll('[id^="dropdown-"]').forEach(el => el.classList.add('hidden'));
+      filterPkgDropdown(inputId, strictMasterOnly);
+    }
+
+    function filterPkgDropdown(inputId, strictMasterOnly) {
+      const inputEl = document.getElementById(inputId);
+      const dropEl = document.getElementById(`dropdown-${inputId}`);
+      if (!inputEl || !dropEl) return;
+
+      const keyword = inputEl.value.trim().toUpperCase();
+      const sourceList = strictMasterOnly
+        ? Array.from(new Set(state.packagingTypes)).filter(Boolean).sort()
+        : getUniquePackagingList();
+
+      const filtered = keyword
+        ? sourceList.filter(item => item.toUpperCase().includes(keyword))
+        : sourceList;
+
+      if (!filtered.length) {
+        dropEl.innerHTML = strictMasterOnly
+          ? `<div class="px-3.5 py-2.5 text-xs text-rose-600 font-bold">Tipe tidak ditemukan di Master.</div>`
+          : `<div class="px-3.5 py-2.5 text-xs text-slate-500">Tekan Simpan untuk menambahkan tipe baru: <b>${keyword}</b></div>`;
+      } else {
+        dropEl.innerHTML = filtered.map(pkg => {
+          const highlighted = keyword
+            ? pkg.replace(new RegExp(`(${keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'), '<mark class="bg-amber-200 text-slate-900 rounded px-0.5">$1</mark>')
+            : pkg;
+          return `
+            <button type="button" onmousedown="selectPkgOption('${inputId}', '${pkg.replace(/'/g, "\\'")}')"
+              class="w-full text-left px-3.5 py-2.5 text-xs font-extrabold text-slate-800 hover:bg-blue-50 hover:text-blue-800 flex items-center justify-between transition-colors cursor-pointer">
+              <span>${highlighted}</span>
+              <span class="text-[10px] font-semibold text-slate-400">Pilih</span>
+            </button>
+          `;
+        }).join('');
+      }
+      dropEl.classList.remove('hidden');
+    }
+
+    function selectPkgOption(inputId, value) {
+      const inputEl = document.getElementById(inputId);
+      const dropEl = document.getElementById(`dropdown-${inputId}`);
+      if (inputEl) inputEl.value = value;
+      if (dropEl) dropEl.classList.add('hidden');
+    }
+
+    function clearPkgInput(inputId, strictMasterOnly) {
+      const inputEl = document.getElementById(inputId);
+      if (inputEl) {
+        inputEl.value = '';
+        inputEl.focus();
+      }
+      filterPkgDropdown(inputId, strictMasterOnly);
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.pkg-search-wrapper')) {
+        document.querySelectorAll('[id^="dropdown-"]').forEach(el => el.classList.add('hidden'));
+      }
+    });
+
+    // =========================================================================
+    // MODE INPUT: REPAIR vs NEW
+    // =========================================================================
+    function switchActivityMode(mode) {
+      const btnRepair = document.getElementById('btn-mode-repair');
+      const btnNew = document.getElementById('btn-mode-new');
+      const formRepair = document.getElementById('maintenance-form');
+      const formNew = document.getElementById('teknisi-new-rack-form');
+      const btnScan = document.getElementById('btn-scan-qr-form');
+
+      if (mode === 'REPAIR') {
+        btnRepair.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+        btnRepair.classList.remove('text-slate-500');
+        btnNew.classList.remove('bg-white', 'text-slate-900', 'shadow-xs');
+        btnNew.classList.add('text-slate-500');
+        formRepair.classList.remove('hidden');
+        formNew.classList.add('hidden');
+        if (btnScan) btnScan.classList.remove('hidden');
+      } else {
+        btnNew.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+        btnNew.classList.remove('text-slate-500');
+        btnRepair.classList.remove('bg-white', 'text-slate-900', 'shadow-xs');
+        btnRepair.classList.add('text-slate-500');
+        formNew.classList.remove('hidden');
+        formRepair.classList.add('hidden');
+        if (btnScan) btnScan.classList.add('hidden');
+      }
+    }
+
+    function renderChecklistGrid() {
+      const grid = document.getElementById('checklist-items-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      state.items.forEach((item) => {
+        const isSelected = state.selectedFormItems.has(item);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => toggleChecklistItem(item);
+        btn.className = `check-card p-3.5 rounded-xl border text-left flex items-center justify-between gap-2 cursor-pointer ${
+          isSelected
+            ? 'bg-emerald-50 border-emerald-500 text-emerald-900 shadow-xs ring-1 ring-emerald-500'
+            : 'bg-slate-50/70 hover:bg-slate-100 border-slate-200 text-slate-700'
+        }`;
+
+        btn.innerHTML = `
+          <span class="text-xs font-extrabold tracking-wide uppercase">${item}</span>
+          <div class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 ${
+            isSelected ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300 text-transparent'
+          }">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+          </div>
+        `;
+        grid.appendChild(btn);
+      });
+      lucide.createIcons();
+    }
+
+    function toggleChecklistItem(item) {
+      if (state.selectedFormItems.has(item)) state.selectedFormItems.delete(item);
+      else state.selectedFormItems.add(item);
+      renderChecklistGrid();
+    }
+
+    function renderPackagingDatalist() {
+      const filterSel = document.getElementById('filter-packaging');
+      if (!filterSel) return;
+      const currentFilter = filterSel.value;
+      filterSel.innerHTML = '<option value="">Semua Type Packaging</option>';
+      getUniquePackagingList().forEach(pkg => {
+        const fOpt = document.createElement('option');
+        fOpt.value = pkg;
+        fOpt.textContent = pkg;
+        filterSel.appendChild(fOpt);
+      });
+      filterSel.value = currentFilter;
+    }
+
+    // Submit Form REPAIR
+    document.getElementById('maintenance-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (state.selectedFormItems.size === 0) {
+        showToast('Pilih minimal 1 Item Maintenance!', 'error');
+        return;
+      }
+
+      const editId = document.getElementById('edit-log-id').value;
+      const tanggal = document.getElementById('inp-tanggal').value;
+      const typePackaging = document.getElementById('inp-type-pkg').value.trim().toUpperCase();
+      const nomorRak = document.getElementById('inp-nomor-rak').value.trim() || '-';
+      const keterangan = document.getElementById('inp-keterangan').value.trim();
+      const checkedItems = Array.from(state.selectedFormItems);
+
+      const payload = {
+        id: editId || ('LOG-' + Date.now()),
+        bulanTahun: tanggal.slice(0, 7),
+        tanggal,
+        typePackaging,
+        nomorRak,
+        checkedItems,
+        keterangan,
+        teknisi: currentUser ? currentUser.nama : 'Teknisi'
+      };
+
+      if (IS_PREVIEW) {
+        if (editId) {
+          const idx = state.logs.findIndex(l => l.id === editId);
+          if (idx > -1) state.logs[idx] = payload;
+        } else {
+          state.logs.unshift(payload);
+        }
+        resetMaintenanceForm();
+        switchTab('logs');
+        showToast('Data repair tersimpan (Preview).', 'success');
+        return;
+      }
+
+      try {
+        showLoader(editId ? 'Memperbarui data...' : 'Menyimpan aktivitas repair...');
+        const res = await runGAS('saveMaintenanceLog', { log: payload, isEdit: Boolean(editId) });
+        hideLoader();
+        if (res && res.success) {
+          showToast(editId ? 'Data berhasil diperbarui!' : 'Aktivitas repair tersimpan!', 'success');
+          resetMaintenanceForm();
+          await syncDataFromServer(true);
+          switchTab('logs');
+        } else {
+          showToast(res?.message || 'Gagal menyimpan data.', 'error');
+        }
+      } catch (err) {
+        hideLoader();
+        showToast('Error: ' + err.message, 'error');
+      }
+    });
+
+    // Submit Form NEW (Buat Baru Type Rak yang Sudah Ada)
+    document.getElementById('teknisi-new-rack-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const tglBuat = document.getElementById('tek-new-tgl').value;
+      const kategori = document.getElementById('tek-new-kategori').value;
+      const typePackaging = document.getElementById('tek-new-type-select').value.trim().toUpperCase();
+      const nomorRak = document.getElementById('tek-new-nomor').value.trim().toUpperCase();
+      const spesifikasi = document.getElementById('tek-new-spec').value.trim();
+
+      const validTypes = state.packagingTypes.map(p => p.toUpperCase());
+      if (!validTypes.includes(typePackaging)) {
+        showToast('Pilih Type Packaging yang valid dari daftar Master!', 'error');
+        return;
+      }
+
+      const duplicate = state.racks.some(r => r.typePackaging === typePackaging && r.nomorRak === nomorRak);
+      if (duplicate) {
+        showToast(`Nomor Rak ${nomorRak} untuk tipe ${typePackaging} sudah terdaftar!`, 'error');
+        return;
+      }
+
+      const rackObj = {
+        id: 'RAK-' + Date.now(),
+        qrCode: `KBI-PKG|${typePackaging}|${nomorRak}`,
+        tglBuat,
+        kategori,
+        typePackaging,
+        nomorRak,
+        spesifikasi,
+        dibuatOleh: currentUser ? currentUser.nama : 'Teknisi'
+      };
+
+      const logObj = {
+        id: 'LOG-' + (Date.now() + 1),
+        bulanTahun: tglBuat.slice(0, 7),
+        tanggal: tglBuat,
+        typePackaging,
+        nomorRak,
+        checkedItems: ['NEW_RACK'],
+        keterangan: `[NEW - ${kategori}] ${spesifikasi || 'Pembuatan unit baru'}`,
+        teknisi: currentUser ? currentUser.nama : 'Teknisi'
+      };
+
+      if (IS_PREVIEW) {
+        state.racks.unshift(rackObj);
+        state.logs.unshift(logObj);
+        document.getElementById('teknisi-new-rack-form').reset();
+        document.getElementById('tek-new-tgl').value = todayStr;
+        switchTab('logs');
+        showToast('Rak baru tercatat & QR dibuat (Preview).', 'success');
+        return;
+      }
+
+      try {
+        showLoader('Menyimpan pembuatan rak baru...');
+        const res = await runGAS('saveTeknisiNewRack', { rack: rackObj, log: logObj });
+        hideLoader();
+        if (res && res.success) {
+          document.getElementById('teknisi-new-rack-form').reset();
+          document.getElementById('tek-new-tgl').value = todayStr;
+          await syncDataFromServer(true);
+          switchTab('logs');
+          showToast('Rak baru berhasil dicatat & QR dibuat!', 'success');
+        } else {
+          showToast(res?.message || 'Gagal menyimpan rak baru.', 'error');
+        }
+      } catch (err) {
+        hideLoader();
+        showToast('Error: ' + err.message, 'error');
+      }
+    });
+
+    function editLogEntry(id) {
+      const log = state.logs.find(l => l.id === id);
+      if (!log) return;
+
+      switchActivityMode('REPAIR');
+      document.getElementById('edit-log-id').value = log.id;
+      document.getElementById('inp-tanggal').value = log.tanggal;
+      document.getElementById('inp-type-pkg').value = log.typePackaging;
+      document.getElementById('inp-nomor-rak').value = log.nomorRak === '-' ? '' : log.nomorRak;
+      document.getElementById('inp-keterangan').value = log.keterangan || '';
+
+      state.selectedFormItems = new Set((log.checkedItems || []).filter(i => i !== 'NEW_RACK'));
+      document.getElementById('form-input-title').textContent = 'Edit Aktivitas Maintenance';
+      document.getElementById('btn-submit-label').textContent = 'Update Perubahan';
+      document.getElementById('btn-cancel-edit').classList.remove('hidden');
+
+      switchTab('input');
+    }
+
+    function resetMaintenanceForm() {
+      document.getElementById('edit-log-id').value = '';
+      document.getElementById('inp-tanggal').value = todayStr;
+      document.getElementById('inp-type-pkg').value = '';
+      document.getElementById('inp-nomor-rak').value = '';
+      document.getElementById('inp-keterangan').value = '';
+      state.selectedFormItems.clear();
+      document.getElementById('form-input-title').textContent = 'Form Daily Activity Packaging';
+      document.getElementById('btn-submit-label').textContent = 'Simpan Aktivitas Repair';
+      document.getElementById('btn-cancel-edit').classList.add('hidden');
+      renderChecklistGrid();
+    }
+
+    async function deleteLogEntry(id) {
+      if (!confirm('Hapus catatan aktivitas ini?')) return;
+      if (IS_PREVIEW) {
+        state.logs = state.logs.filter(l => l.id !== id);
+        refreshAllUI();
+        return;
+      }
+      try {
+        showLoader('Menghapus catatan...');
+        const res = await runGAS('deleteMaintenanceLog', { id });
+        hideLoader();
+        if (res && res.success) {
+          showToast('Catatan berhasil dihapus.', 'success');
+          await syncDataFromServer(true);
+        }
+      } catch (err) {
+        hideLoader();
+        showToast('Error: ' + err.message, 'error');
+      }
+    }
+
+    // =========================================================================
+    // QR CODE SCANNER & STICKER GENERATOR / PRINTER
+    // =========================================================================
+    function openQrScannerModal() {
+      const modal = document.getElementById('modal-qr-scanner');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      setTimeout(() => {
+        try {
+          html5QrScanner = new Html5Qrcode('qr-reader-container');
+          html5QrScanner.start(
+            { facingMode: 'environment' },
+            { fps: 10, qrbox: { width: 220, height: 220 } },
+            (decodedText) => {
+              handleQrScanSuccess(decodedText);
+            },
+            () => {}
+          ).catch((err) => {
+            showToast('Kamera tidak dapat diakses: ' + err, 'error');
+          });
+        } catch (e) {
+          showToast('Browser tidak mendukung pemindai QR.', 'error');
+        }
+      }, 200);
+    }
+
+    async function closeQrScannerModal() {
+      if (html5QrScanner) {
+        try {
+          await html5QrScanner.stop();
+          html5QrScanner.clear();
+        } catch (e) {}
+        html5QrScanner = null;
+      }
+      const modal = document.getElementById('modal-qr-scanner');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function handleQrScanSuccess(decodedText) {
+      await closeQrScannerModal();
+
+      let parsedType = '';
+      let parsedNomor = '';
+
+      if (decodedText.startsWith('KBI-PKG|')) {
+        const parts = decodedText.split('|');
+        parsedType = (parts[1] || '').trim().toUpperCase();
+        parsedNomor = (parts[2] || '').trim().toUpperCase();
+      } else {
+        const foundRack = state.racks.find(r => r.qrCode === decodedText || r.id === decodedText);
+        if (foundRack) {
+          parsedType = foundRack.typePackaging;
+          parsedNomor = foundRack.nomorRak;
+        } else {
+          parsedType = decodedText.trim().toUpperCase();
+        }
+      }
+
+      if (!currentUser) {
+        openLoginModal();
+        showToast(`QR Terbaca: ${parsedType} (Rak ${parsedNomor}). Silakan login untuk input repair.`, 'info');
+      } else {
+        switchTab('input');
+        switchActivityMode('REPAIR');
+      }
+
+      document.getElementById('inp-type-pkg').value = parsedType;
+      document.getElementById('inp-nomor-rak').value = parsedNomor;
+      const banner = document.getElementById('qr-scanned-banner');
+      document.getElementById('qr-scanned-text').textContent = `QR Terdeteksi: ${parsedType} | No. Rak: ${parsedNomor || '-'}`;
+      banner.classList.remove('hidden');
+    }
+
+    // Form Admin Record Rak Baru
+    document.getElementById('new-rack-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const tglBuat = document.getElementById('rack-tgl-buat').value;
+      const kategori = document.getElementById('rack-kategori').value;
+      const typePackaging = document.getElementById('rack-type-pkg').value.trim().toUpperCase();
+      const nomorRak = document.getElementById('rack-nomor').value.trim().toUpperCase();
+      const spesifikasi = document.getElementById('rack-spec').value.trim();
+
+      const rackObj = {
+        id: 'RAK-' + Date.now(),
+        qrCode: `KBI-PKG|${typePackaging}|${nomorRak}`,
+        tglBuat,
+        kategori,
+        typePackaging,
+        nomorRak,
+        spesifikasi,
+        dibuatOleh: currentUser ? currentUser.nama : 'Admin'
+      };
+
+      if (IS_PREVIEW) {
+        state.racks.unshift(rackObj);
+        document.getElementById('new-rack-form').reset();
+        document.getElementById('rack-tgl-buat').value = todayStr;
+        renderRacksTable();
+        previewSingleQrSticker(rackObj.id);
+        return;
+      }
+
+      try {
+        showLoader('Menyimpan rak baru & membuat QR...');
+        const res = await runGAS('saveNewRackAsset', { rack: rackObj });
+        hideLoader();
+        if (res && res.success) {
+          document.getElementById('new-rack-form').reset();
+          document.getElementById('rack-tgl-buat').value = todayStr;
+          await syncDataFromServer(true);
+          previewSingleQrSticker(rackObj.id);
+          showToast('Rak baru tersimpan & QR siap dicetak!', 'success');
+        } else {
+          showToast(res?.message || 'Gagal menyimpan rak.', 'error');
+        }
+      } catch (err) {
+        hideLoader();
+        showToast('Error: ' + err.message, 'error');
+      }
+    });
+
+    function renderRacksTable() {
+      const tbody = document.getElementById('racks-table-body');
+      if (!tbody) return;
+      if (!state.racks.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Belum ada data rak baru terdaftar.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.racks.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3 text-center">
+            <input type="checkbox" class="rack-chk rounded" value="${r.id}" ${state.selectedRackIds.has(r.id) ? 'checked' : ''}
+              onchange="toggleRackSelection('${r.id}', this.checked)" />
+          </td>
+          <td class="py-2.5 px-3 font-mono text-[11px] font-bold text-blue-700">${r.qrCode}</td>
+          <td class="py-2.5 px-3 text-slate-600 whitespace-nowrap">${r.tglBuat}</td>
+          <td class="py-2.5 px-3 font-extrabold text-slate-900">${r.typePackaging}</td>
+          <td class="py-2.5 px-3 text-center font-bold text-[#FF2A00]">${r.nomorRak}</td>
+          <td class="py-2.5 px-3 text-slate-500">${r.spesifikasi || '-'}</td>
+          <td class="py-2.5 px-3 text-right whitespace-nowrap">
+            <button onclick="previewSingleQrSticker('${r.id}')" title="Lihat & Cetak QR"
+              class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold hover:bg-blue-700 cursor-pointer">
+              QR
+            </button>
+            <button onclick="deleteRackItem('${r.id}')" title="Hapus"
+              class="p-1 text-rose-600 hover:bg-rose-50 rounded-lg ml-1 cursor-pointer">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5 inline"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function toggleRackSelection(id, checked) {
+      if (checked) state.selectedRackIds.add(id);
+      else state.selectedRackIds.delete(id);
+    }
+
+    function toggleSelectAllRacks(checked) {
+      state.selectedRackIds.clear();
+      if (checked) state.racks.forEach(r => state.selectedRackIds.add(r.id));
+      renderRacksTable();
+    }
+
+    function previewSingleQrSticker(id) {
+      const rack = state.racks.find(r => r.id === id);
+      if (!rack) return;
+
+      document.getElementById('single-qr-type').textContent = rack.typePackaging;
+      document.getElementById('single-qr-nomor').textContent = `NO. RAK: ${rack.nomorRak}`;
+      document.getElementById('single-qr-code-text').textContent = rack.qrCode;
+
+      const canvasBox = document.getElementById('single-qr-canvas');
+      canvasBox.innerHTML = '';
+      new QRCode(canvasBox, {
+        text: rack.qrCode,
+        width: 140,
+        height: 140,
+        colorDark: '#0F172A',
+        colorLight: '#FFFFFF',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      state.selectedRackIds = new Set([rack.id]);
+      const modal = document.getElementById('modal-qr-preview');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function printSingleSticker() {
+      closeModal('modal-qr-preview');
+      printSelectedQrLabels();
+    }
+
+    function printSelectedQrLabels() {
+      const selected = state.racks.filter(r => state.selectedRackIds.has(r.id));
+      if (!selected.length) {
+        showToast('Centang minimal 1 rak yang akan dicetak label QR-nya.', 'error');
+        return;
+      }
+
+      const grid = document.getElementById('qr-stickers-grid');
+      grid.innerHTML = '';
+
+      selected.forEach((rack, idx) => {
+        const card = document.createElement('div');
+        card.className = 'border-2 border-black rounded-xl p-3 text-center bg-white break-inside-avoid';
+        card.innerHTML = `
+          <div style="border-bottom:1px solid #000;padding-bottom:4px;margin-bottom:6px;font-weight:bold;font-size:9pt;">
+            ${KBI_SVG_INLINE} PT. KBI PACKAGING
+          </div>
+          <div id="print-qr-box-${idx}" style="display:flex;justify-content:center;margin:6px 0;"></div>
+          <div style="font-size:13pt;font-weight:900;color:#000;">${rack.typePackaging}</div>
+          <div style="font-size:10pt;font-weight:bold;color:#FF2A00;">NO. RAK: ${rack.nomorRak}</div>
+          <div style="font-size:7pt;font-family:monospace;color:#444;margin-top:2px;">${rack.qrCode}</div>
+        `;
+        grid.appendChild(card);
+
+        new QRCode(document.getElementById(`print-qr-box-${idx}`), {
+          text: rack.qrCode,
+          width: 115,
+          height: 115,
+          colorDark: '#000000',
+          colorLight: '#FFFFFF',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      });
+
+      document.body.classList.remove('printing-form');
+      document.body.classList.add('printing-qr');
+      setTimeout(() => {
+        window.print();
+        document.body.classList.remove('printing-qr');
+      }, 350);
+    }
+
+    async function deleteRackItem(id) {
+      if (!confirm('Hapus data rak terdaftar ini?')) return;
+      if (IS_PREVIEW) {
+        state.racks = state.racks.filter(r => r.id !== id);
+        renderRacksTable();
+        return;
+      }
+      try {
+        showLoader('Menghapus data rak...');
+        const res = await runGAS('deleteRackAsset', { id });
+        hideLoader();
+        if (res && res.success) {
+          await syncDataFromServer(true);
+          showToast('Data rak dihapus.', 'success');
+        }
+      } catch (err) {
+        hideLoader();
+        showToast('Error: ' + err.message, 'error');
+      }
+    }
+
+    // =========================================================================
+    // DASHBOARD ANALYTICS INTERNAL (ADMIN)
+    // =========================================================================
+    function renderDashboard() {
+      const monthEl = document.getElementById('dash-month-filter');
+      if (!monthEl) return;
+      const monthVal = monthEl.value || currentMonthStr;
+      const filtered = state.logs.filter(l => (l.tanggal || '').startsWith(monthVal));
+
+      const isNewRec = (l) => (l.checkedItems || []).includes('NEW_RACK') || (l.keterangan || '').startsWith('[NEW');
+      const repairLogs = filtered.filter(l => !isNewRec(l));
+      const newLogs = filtered.filter(l => isNewRec(l));
+
+      document.getElementById('kpi-total-units').textContent = repairLogs.length;
+      document.getElementById('kpi-total-new-racks').textContent = newLogs.length;
+
+      const itemCounts = {};
+      state.items.forEach(it => itemCounts[it] = 0);
+      const pkgCounts = {};
+
+      repairLogs.forEach(log => {
+        (log.checkedItems || []).forEach(it => {
+          if (it !== 'NEW_RACK') itemCounts[it] = (itemCounts[it] || 0) + 1;
+        });
+        if (log.typePackaging) {
+          pkgCounts[log.typePackaging] = (pkgCounts[log.typePackaging] || 0) + 1;
+        }
+      });
+
+      const sortedItems = Object.entries(itemCounts).sort((a, b) => b[1] - a[1]);
+      if (sortedItems.length && sortedItems[0][1] > 0) {
+        document.getElementById('kpi-top-item').textContent = sortedItems[0][0];
+        document.getElementById('kpi-top-item-count').textContent = `${sortedItems[0][1]} kali tindakan`;
+      } else {
+        document.getElementById('kpi-top-item').textContent = '-';
+        document.getElementById('kpi-top-item-count').textContent = 'Belum ada data';
+      }
+
+      const sortedPkgs = Object.entries(pkgCounts).sort((a, b) => b[1] - a[1]);
+      if (sortedPkgs.length && sortedPkgs[0][1] > 0) {
+        document.getElementById('kpi-top-pkg').textContent = sortedPkgs[0][0];
+        document.getElementById('kpi-top-pkg-count').textContent = `${sortedPkgs[0][1]} unit diperbaiki`;
+      } else {
+        document.getElementById('kpi-top-pkg').textContent = '-';
+        document.getElementById('kpi-top-pkg-count').textContent = 'Belum ada data';
+      }
+
+      const barsContainer = document.getElementById('item-breakdown-bars');
+      barsContainer.innerHTML = '';
+      const maxVal = Math.max(1, ...Object.values(itemCounts));
+      Object.entries(itemCounts).forEach(([itemName, count]) => {
+        const pct = Math.round((count / maxVal) * 100);
+        barsContainer.innerHTML += `
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-700">${itemName}</span>
+              <span class="text-blue-700">${count}</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      const recentList = document.getElementById('recent-logs-list');
+      recentList.innerHTML = '';
+      const recent = [...filtered].slice(0, 5);
+      if (!recent.length) {
+        recentList.innerHTML = `<p class="text-xs text-slate-400 italic py-4 text-center">Belum ada aktivitas pada periode ini.</p>`;
+      } else {
+        recent.forEach(r => {
+          const isNew = isNewRec(r);
+          recentList.innerHTML += `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-slate-900">${r.typePackaging} <span class="text-slate-400 font-semibold">(Rak: ${r.nomorRak || '-'})</span></span>
+                <span class="text-[11px] font-semibold text-slate-500">${formatTanggalIndo(r.tanggal)}</span>
+              </div>
+              <div class="flex flex-wrap gap-1 mt-1.5">
+                ${isNew
+                  ? `<span class="px-2 py-0.5 rounded-md bg-rose-100 text-[#FF2A00] text-[10px] font-extrabold">NEW RAK BARU</span>`
+                  : (r.checkedItems || []).map(i => `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold">${i}</span>`).join('')
+                }
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      // Detail Tiap Type Packaging
+      const typeMap = {};
+      filtered.forEach(l => {
+        const t = l.typePackaging || 'LAINNYA';
+        if (!typeMap[t]) typeMap[t] = { repair: 0, newCount: 0, defects: {} };
+        if (isNewRec(l)) {
+          typeMap[t].newCount++;
+        } else {
+          typeMap[t].repair++;
+          (l.checkedItems || []).forEach(it => {
+            if (it !== 'NEW_RACK') typeMap[t].defects[it] = (typeMap[t].defects[it] || 0) + 1;
+          });
+        }
+      });
+
+      const detailBody = document.getElementById('dash-type-detail-body');
+      const typeEntries = Object.entries(typeMap).sort((a, b) => (b[1].repair + b[1].newCount) - (a[1].repair + a[1].newCount));
+      if (!typeEntries.length) {
+        detailBody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">Belum ada transaksi pada bulan ini.</td></tr>`;
+      } else {
+        detailBody.innerHTML = typeEntries.map(([tName, info]) => {
+          const topDef = Object.entries(info.defects).sort((a, b) => b[1] - a[1])[0];
+          return `
+            <tr>
+              <td class="py-2.5 px-3 font-extrabold text-slate-900">${tName}</td>
+              <td class="py-2.5 px-3 text-center font-bold text-blue-700">${info.repair}</td>
+              <td class="py-2.5 px-3 text-center font-bold text-[#FF2A00]">${info.newCount}</td>
+              <td class="py-2.5 px-3 text-center font-extrabold text-slate-900">${info.repair + info.newCount}</td>
+              <td class="py-2.5 px-3 text-slate-600">${topDef ? `${topDef[0]} (${topDef[1]}x)` : '-'}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    // =========================================================================
+    // TABEL MATRIX LOG, PRINT FORM, EXPORT EXCEL, EMAIL PDF & WA
+    // =========================================================================
+    function formatTanggalIndo(dateStr) {
+      if (!dateStr) return '-';
+      const days = ['MINGGU', 'SENIN', 'SELASA', 'RABU', 'KAMIS', 'JUMAT', 'SABTU'];
+      const d = new Date(dateStr + 'T00:00:00');
+      if (isNaN(d.getTime())) return dateStr;
+      return `${days[d.getDay()]} / ${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatMonthTitle(ymStr) {
+      if (!ymStr) return '-';
+      const months = ['JANUARI', 'FEBRUARI', 'MARET', 'APRIL', 'MEI', 'JUNI', 'JULI', 'AGUSTUS', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DESEMBER'];
+      const [y, m] = ymStr.split('-');
+      return `${months[parseInt(m, 10) - 1] || m} ${y}`;
+    }
+
+    function getFilteredLogs() {
+      const mFilter = document.getElementById('filter-month').value;
+      const pFilter = document.getElementById('filter-packaging').value;
+      const sFilter = document.getElementById('filter-search').value.trim().toLowerCase();
+
+      return state.logs
+        .filter(l => {
+          if (mFilter && !(l.tanggal || '').startsWith(mFilter)) return false;
+          if (pFilter && l.typePackaging !== pFilter) return false;
+          if (sFilter) {
+            const hay = `${l.typePackaging} ${l.nomorRak} ${l.keterangan} ${l.teknisi}`.toLowerCase();
+            if (!hay.includes(sFilter)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => (a.tanggal || '').localeCompare(b.tanggal || ''));
+    }
+
+    function renderLogsTable() {
+      const mFilter = document.getElementById('filter-month').value;
+      document.getElementById('print-period-label').textContent = formatMonthTitle(mFilter);
+
+      const colspanEl = document.getElementById('matrix-item-colspan');
+      colspanEl.setAttribute('colspan', state.items.length);
+
+      const headerRow = document.getElementById('matrix-item-headers');
+      headerRow.innerHTML = state.items.map(it => `<th class="border border-slate-300 px-1.5 py-1.5 min-w-[62px]">${it}</th>`).join('');
+
+      const tbody = document.getElementById('logs-table-body');
+      const rows = getFilteredLogs();
+      const isAdmin = currentUser && currentUser.role === 'Admin';
+
+      if (!rows.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="${state.items.length + 6}" class="py-10 text-center text-slate-400 font-semibold">
+              Belum ada data maintenance pada periode/filter ini.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((row, idx) => {
+        const checkedSet = new Set(row.checkedItems || []);
+        const isNew = checkedSet.has('NEW_RACK') || (row.keterangan || '').startsWith('[NEW');
+        const itemCells = state.items.map(it => {
+          const isChecked = checkedSet.has(it);
+          return `<td class="border border-slate-300 text-center font-extrabold ${isChecked ? 'text-slate-900 bg-emerald-50/40' : 'text-slate-300'}">${isChecked ? '✓' : '-'}</td>`;
+        }).join('');
+
+        return `
+          <tr class="hover:bg-slate-50/80 ${isNew ? 'bg-rose-50/30' : ''}">
+            <td class="border border-slate-300 px-2 py-2 text-center font-bold">${idx + 1}</td>
+            <td class="border border-slate-300 px-2.5 py-2 font-semibold whitespace-nowrap">${formatTanggalIndo(row.tanggal)}</td>
+            <td class="border border-slate-300 px-2.5 py-2 font-extrabold text-slate-900 whitespace-nowrap">
+              ${row.typePackaging} ${isNew ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-rose-100 text-[#FF2A00] text-[9px]">NEW</span>' : ''}
+            </td>
+            <td class="border border-slate-300 px-2 py-2 text-center font-bold">${row.nomorRak || '-'}</td>
+            ${itemCells}
+            <td class="border border-slate-300 px-2.5 py-2 text-[11px] text-slate-600">${row.keterangan || '-'}</td>
+            <td class="border border-slate-300 px-2 py-1.5 text-center whitespace-nowrap no-print">
+              ${isAdmin ? `
+                <button onclick="editLogEntry('${row.id}')" title="Edit" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg cursor-pointer">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="deleteLogEntry('${row.id}')" title="Hapus" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg cursor-pointer">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              ` : `<span class="text-[10px] text-slate-400 font-semibold">${row.teknisi || '-'}</span>`}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function printMaintenanceForm() {
+      document.body.classList.remove('printing-qr');
+      document.body.classList.add('printing-form');
+      window.print();
+      document.body.classList.remove('printing-form');
+    }
+
+    function exportToExcelCSV() {
+      const rows = getFilteredLogs();
+      if (!rows.length) {
+        showToast('Tidak ada data untuk di-export.', 'error');
+        return;
+      }
+
+      const periodTitle = formatMonthTitle(document.getElementById('filter-month').value);
+      const htmlTable = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
+        <head><meta charset="UTF-8"></head>
+        <body>
+        <h3>P.T. KYORAKU BLOWMOLDING INDONESIA</h3>
+        <h2>DAILY ACTIVITY MAINTENANCE PACKAGING - PERIODE ${periodTitle}</h2>
+        <table border="1">
+          <thead>
+            <tr>
+              <th>NO</th>
+              <th>HARI / TANGGAL</th>
+              <th>TYPE PACKAGING</th>
+              <th>NOMOR RAK</th>
+              ${state.items.map(i => `<th>${i}</th>`).join('')}
+              <th>KETERANGAN</th>
+              <th>TEKNISI</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((r, idx) => {
+              const set = new Set(r.checkedItems || []);
+              return `
+                <tr>
+                  <td>${idx + 1}</td>
+                  <td>${formatTanggalIndo(r.tanggal)}</td>
+                  <td>${r.typePackaging}</td>
+                  <td>${r.nomorRak || '-'}</td>
+                  ${state.items.map(i => `<td align="center">${set.has(i) ? 'V' : '-'}</td>`).join('')}
+                  <td>${r.keterangan || '-'}</td>
+                  <td>${r.teknisi || '-'}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+        </body></html>
+      `;
+
+      const blob = new Blob([htmlTable], { type: 'application/vnd.ms-excel' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Daily_Maintenance_Packaging_${periodTitle.replace(/\s+/g, '_')}.xls`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File Excel berhasil diunduh!', 'success');
+    }
+
+    // =========================================================================
+    // EMAIL PDF REPORT & SHARE WHATSAPP
+    // =========================================================================
+    function openEmailPdfModal() {
+      const mFilter = document.getElementById('filter-month').value;
+      document.getElementById('pdf-period-display').value = formatMonthTitle(mFilter);
+      document.getElementById('pdf-result-box').classList.add('hidden');
+      const modal = document.getElementById('modal-email-pdf');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    document.getElementById('email-pdf-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const recipientEmail = document.getElementById('pdf-recipient-email').value.trim();
+      const note = document.getElementById('pdf-email-note').value.trim();
+      const mFilter = document.getElementById('filter-month').value;
+      const periodTitle = formatMonthTitle(mFilter);
+      const rows = getFilteredLogs();
+
+      if (!rows.length) {
+        showToast('Tidak ada data pada periode ini untuk dibuat PDF.', 'error');
+        return;
+      }
+
+      try {
+        showLoader('Membuat PDF & mengirim email...');
+        const res = await runGAS('generateAndEmailPdfReport', {
+          monthFilter: mFilter,
+          periodTitle,
+          recipientEmail,
+          note,
+          items: state.items,
+          logs: rows
+        });
+        hideLoader();
+
+        if (res && res.success) {
+          state.lastGeneratedPdfUrl = res.pdfUrl || '';
+          document.getElementById('pdf-drive-link').href = res.pdfUrl;
+          document.getElementById('pdf-drive-link').textContent = res.pdfUrl;
+          document.getElementById('pdf-result-box').classList.remove('hidden');
+          showToast('PDF berhasil dibuat & terkirim ke email!', 'success');
+        } else {
+          showToast(res?.message || 'Gagal mengirim email PDF.', 'error');
+        }
+      } catch (err) {
+        hideLoader();
+        showToast('Error: ' + err.message, 'error');
+      }
+    });
+
+    function buildWhatsAppReportText(pdfUrl = '') {
+      const mFilter = document.getElementById('filter-month').value;
+      const periodTitle = formatMonthTitle(mFilter);
+      const rows = getFilteredLogs();
+      const isNewRec = (l) => (l.checkedItems || []).includes('NEW_RACK') || (l.keterangan || '').startsWith('[NEW');
+
+      const repairRows = rows.filter(r => !isNewRec(r));
+      const newRows = rows.filter(r => isNewRec(r));
+
+      const summaryMap = {};
+      repairRows.forEach(r => {
+        (r.checkedItems || []).forEach(it => {
+          if (it !== 'NEW_RACK') summaryMap[it] = (summaryMap[it] || 0) + 1;
+        });
+      });
+
+      const summaryLines = Object.entries(summaryMap)
+        .map(([k, v]) => `• ${k}: ${v} unit`)
+        .join('\n') || '• Belum ada data';
+
+      let msg = `*LAPORAN DAILY ACTIVITY MAINTENANCE PACKAGING*\n`;
+      msg += `P.T. Kyoraku Blowmolding Indonesia\n`;
+      msg += `Periode: *${periodTitle}*\n`;
+      msg += `• Total Unit Repair: *${repairRows.length} unit*\n`;
+      msg += `• Total Rak Baru (New): *${newRows.length} unit*\n\n`;
+      msg += `*Rekap Item Perbaikan:*\n${summaryLines}\n`;
+
+      if (pdfUrl) {
+        msg += `\n📄 *Link Dokumen PDF Report:*\n${pdfUrl}\n`;
+      }
+      msg += `\n_Dikirim via Sistem Daily Maintenance Packaging KBI_`;
+      return msg;
+    }
+
+    function openWhatsAppShareModal() {
+      document.getElementById('wa-message-preview').value = buildWhatsAppReportText(state.lastGeneratedPdfUrl);
+      const modal = document.getElementById('modal-wa-share');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function forwardGeneratedPdfToWA() {
+      closeModal('modal-email-pdf');
+      openWhatsAppShareModal();
+    }
+
+    async function generatePdfFirstThenWA() {
+      const mFilter = document.getElementById('filter-month').value;
+      const periodTitle = formatMonthTitle(mFilter);
+      const rows = getFilteredLogs();
+
+      if (!rows.length) {
+        showToast('Tidak ada data untuk dibuat PDF.', 'error');
+        return;
+      }
+
+      try {
+        showLoader('Membuat file PDF untuk dibagikan ke WA...');
+        const res = await runGAS('generatePdfOnly', {
+          monthFilter: mFilter,
+          periodTitle,
+          items: state.items,
+          logs: rows
+        });
+        hideLoader();
+        if (res && res.success && res.pdfUrl) {
+          state.lastGeneratedPdfUrl = res.pdfUrl;
+          document.getElementById('wa-message-preview').value = buildWhatsAppReportText(res.pdfUrl);
+          showToast('Link PDF berhasil disematkan ke pesan WA!', 'success');
+        } else {
+          showToast(res?.message || 'Gagal membuat PDF.', 'error');
+        }
+      } catch (err) {
+        hideLoader();
+        showToast('Error: ' + err.message, 'error');
+      }
+    }
+
+    function sendToWhatsAppNow() {
+      const rawPhone = document.getElementById('wa-target-phone').value.replace(/\D/g, '');
+      const text = encodeURIComponent(document.getElementById('wa-message-preview').value);
+      const waUrl = rawPhone
+        ? `https://wa.me/${rawPhone}?text=${text}`
+        : `https://api.whatsapp.com/send?text=${text}`;
+      window.open(waUrl, '_blank');
+    }
+
+    // =========================================================================
+    // MASTER DATA (ITEM MAINTENANCE, PACKAGING & USER)
+    // =========================================================================
+    function openQuickAddItemModal() {
+      document.getElementById('quick-item-input').value = '';
+      const modal = document.getElementById('modal-quick-item');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    document.getElementById('quick-add-item-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const val = document.getElementById('quick-item-input').value.trim().toUpperCase();
+      if (!val) return;
+      await addNewMaintenanceItem(val, true);
+      closeModal('modal-quick-item');
+    });
+
+    document.getElementById('add-item-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const val = document.getElementById('new-item-name').value.trim().toUpperCase();
+      if (!val) return;
+      await addNewMaintenanceItem(val, false);
+      document.getElementById('new-item-name').value = '';
+    });
+
+    async function addNewMaintenanceItem(itemName, autoSelect = false) {
+      if (state.items.includes(itemName)) {
+        if (autoSelect) state.selectedFormItems.add(itemName);
+        renderChecklistGrid();
+        showToast(`Item "${itemName}" sudah tersedia.`, 'info');
+        return;
+      }
+
+      try {
+        showLoader('Menambahkan item maintenance...');
+        const res = await runGAS('addMasterItem', { itemName });
+        hideLoader();
+        if (res && res.success) {
+          state.items.push(itemName);
+          if (autoSelect) state.selectedFormItems.add(itemName);
+          refreshAllUI();
+          showToast(`Item "${itemName}" berhasil ditambahkan!`, 'success');
+        }
+      } catch (err) {
+        hideLoader();
+        showToast('Error: ' + err.message, 'error');
+      }
+    }
+
+    async function removeCustomItem(itemName) {
+      if (DEFAULT_ITEMS.includes(itemName)) {
+        showToast('Item standar bawaan formulir tidak dapat dihapus.', 'error');
+        return;
+      }
+      if (!confirm(`Hapus item tambahan "${itemName}"?`)) return;
+
+      try {
+        showLoader('Menghapus item...');
+        const res = await runGAS('deleteMasterItem', { itemName });
+        hideLoader();
+        if (res && res.success) {
+          state.items = state.items.filter(i => i !== itemName);
+          refreshAllUI();
+          showToast('Item berhasil dihapus.', 'success');
+        }
+      } catch (err) {
+        hideLoader();
+        showToast('Error: ' + err.message, 'error');
+      }
+    }
+
+    document.getElementById('add-pkg-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pkgName = document.getElementById('new-pkg-name').value.trim().toUpperCase();
+      if (!pkgName || state.packagingTypes.includes(pkgName)) return;
+
+      try {
+        showLoader('Menyimpan Type Packaging...');
+        const res = await runGAS('addMasterPackaging', { pkgName });
+        hideLoader();
+        if (res && res.success) {
+          state.packagingTypes.push(pkgName);
+          document.getElementById('new-pkg-name').value = '';
+          refreshAllUI();
+          showToast('Type Packaging ditambahkan!', 'success');
+        }
+      } catch (err) {
+        hideLoader();
+        showToast('Error: ' + err.message, 'error');
+      }
+    });
+
+    function toggleNewUserPassField() {
+      const role = document.getElementById('new-user-role').value;
+      const uField = document.getElementById('new-user-username');
+      const pField = document.getElementById('new-user-password');
+      if (role === 'Admin') {
+        uField.disabled = false;
+        pField.disabled = false;
+        uField.required = true;
+        pField.required = true;
+        uField.classList.remove('bg-slate-100');
+        pField.classList.remove('bg-slate-100');
+        uField.classList.add('bg-slate-50');
+        pField.classList.add('bg-slate-50');
+      } else {
+        uField.disabled = true;
+        pField.disabled = true;
+        uField.required = false;
+        pField.required = false;
+        uField.value = '';
+        pField.value = '';
+        uField.classList.add('bg-slate-100');
+        pField.classList.add('bg-slate-100');
+      }
+    }
+
+    function renderMasterData() {
+      const itemsList = document.getElementById('master-items-list');
+      if (itemsList) {
+        itemsList.innerHTML = state.items.map((it, idx) => {
+          const isDefault = DEFAULT_ITEMS.includes(it);
+          return `
+            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-extrabold flex items-center justify-center">${idx + 1}</span>
+                <span class="text-xs font-extrabold text-slate-800">${it}</span>
+              </div>
+              ${isDefault
+                ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-200/70 text-slate-600">Standar Form</span>`
+                : `<button onclick="removeCustomItem('${it}')" class="text-rose-600 hover:bg-rose-50 p-1 rounded-lg cursor-pointer"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`
+              }
+            </div>
+          `;
+        }).join('');
+      }
+
+      const pkgList = document.getElementById('master-pkg-list');
+      if (pkgList) {
+        pkgList.innerHTML = state.packagingTypes.map(p => `
+          <span class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 border border-blue-200 text-xs font-extrabold">${p}</span>
+        `).join('');
+      }
+
+      const usersTbody = document.getElementById('users-table-body');
+      if (usersTbody) {
+        usersTbody.innerHTML = state.users.map(u => `
+          <tr>
+            <td class="py-2.5 px-3 font-bold text-slate-800">${u.nama}</td>
+            <td class="py-2.5 px-3">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${u.role === 'Admin' ? 'bg-blue-100 text-blue-800' : 'bg-emerald-100 text-emerald-800'}">${u.role}</span>
+            </td>
+            <td class="py-2.5 px-3 text-slate-600">${u.role === 'Admin' ? `User: <b>${u.username}</b> (Pakai Password)` : 'Masuk Langsung Tanpa Password'}</td>
+            <td class="py-2.5 px-3 text-right">
+              ${u.username === 'admin' ? '<span class="text-[10px] text-slate-400">Default</span>' :
+                `<button onclick="deleteUserAccount('${u.id}')" class="text-rose-600 hover:underline font-bold cursor-pointer">Hapus</button>`
+              }
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    document.getElementById('add-user-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const role = document.getElementById('new-user-role').value;
+      const userObj = {
+        id: 'USR-' + Date.now(),
+        nama: document.getElementById('new-user-nama').value.trim(),
+        username: role === 'Admin' ? document.getElementById('new-user-username').value.trim() : '',
+        password: role === 'Admin' ? document.getElementById('new-user-password').value.trim() : '',
+        role
+      };
+
+      try {
+        showLoader('Menyimpan user baru...');
+        const res = await runGAS('saveUserAccount', { user: userObj });
+        hideLoader();
+        if (res && res.success) {
+          document.getElementById('add-user-form').reset();
+          toggleNewUserPassField();
+          await syncDataFromServer(true);
+          showToast('User berhasil ditambahkan!', 'success');
+        }
+      } catch (err) {
+        hideLoader();
+        showToast('Error: ' + err.message, 'error');
+      }
+    });
+
+    async function deleteUserAccount(id) {
+      if (!confirm('Hapus akun pengguna ini?')) return;
+      try {
+        showLoader('Menghapus user...');
+        const res = await runGAS('deleteUserAccount', { id });
+        hideLoader();
+        if (res && res.success) {
+          await syncDataFromServer(true);
+          showToast('User dihapus.', 'success');
+        }
+      } catch (err) {
+        hideLoader();
+        showToast('Error: ' + err.message, 'error');
+      }
+    }
+  </script>
+</body>
+</html>
